@@ -198,30 +198,24 @@ Designing REST APIs, database schemas, authentication filters, and real-time or 
 <table>
 <tr>
 <td width="33%" align="center" valign="top">
-<a href="#project-1"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-1-light.svg"><img src="assets/project-1-light.svg" alt="Academic Resource Hub preview" width="100%"></picture></a><br>
-<sub><a href="https://github.com/kanwal-vyas/Academic-Resource-Hub"><b>Academic Resource Hub</b></a><br>Full-Stack / AI<br><a href="#project-1">Details</a> &middot; <a href="https://github.com/kanwal-vyas/Academic-Resource-Hub">Repo</a></sub>
+<a href="https://github.com/kanwal-vyas/Academic-Resource-Hub"><b>Academic Resource Hub</b></a><br><sub>Full-Stack / AI<br><a href="#project-1">Details</a> &middot; <a href="https://github.com/kanwal-vyas/Academic-Resource-Hub">Repo</a></sub>
 </td>
 <td width="33%" align="center" valign="top">
-<a href="#project-2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-2-light.svg"><img src="assets/project-2-light.svg" alt="AEGIS — Agentic Fraud Investigation preview" width="100%"></picture></a><br>
-<sub><a href="https://github.com/kanwal-vyas/agentic-fraud-investigation"><b>AEGIS</b></a><br>Cybersecurity / Agentic AI<br><a href="#project-2">Details</a> &middot; <a href="https://github.com/kanwal-vyas/agentic-fraud-investigation">Repo</a></sub>
+<a href="https://github.com/kanwal-vyas/agentic-fraud-investigation"><b>AEGIS</b></a><br><sub>Cybersecurity / Agentic AI<br><a href="#project-2">Details</a> &middot; <a href="https://github.com/kanwal-vyas/agentic-fraud-investigation">Repo</a></sub>
 </td>
 <td width="33%" align="center" valign="top">
-<a href="#project-3"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-3-light.svg"><img src="assets/project-3-light.svg" alt="RAG Knowledge Interface preview" width="100%"></picture></a><br>
-<sub><a href="https://github.com/kanwal-vyas/rag-knowledge-interface"><b>RAG Knowledge Interface</b></a><br>Generative AI / RAG<br><a href="#project-3">Details</a> &middot; <a href="https://github.com/kanwal-vyas/rag-knowledge-interface">Repo</a></sub>
+<a href="https://github.com/kanwal-vyas/rag-knowledge-interface"><b>RAG Knowledge Interface</b></a><br><sub>Generative AI / RAG<br><a href="#project-3">Details</a> &middot; <a href="https://github.com/kanwal-vyas/rag-knowledge-interface">Repo</a></sub>
 </td>
 </tr>
 <tr>
 <td width="33%" align="center" valign="top">
-<a href="#project-4"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-4-light.svg"><img src="assets/project-4-light.svg" alt="VoxPlan preview" width="100%"></picture></a><br>
-<sub><a href="https://github.com/kanwal-vyas/VoxPlan"><b>VoxPlan</b></a><br>Software Dev / ML<br><a href="#project-4">Details</a> &middot; <a href="https://github.com/kanwal-vyas/VoxPlan">Repo</a></sub>
+<a href="https://github.com/kanwal-vyas/VoxPlan"><b>VoxPlan</b></a><br><sub>Software Dev / ML<br><a href="#project-4">Details</a> &middot; <a href="https://github.com/kanwal-vyas/VoxPlan">Repo</a></sub>
 </td>
 <td width="33%" align="center" valign="top">
-<a href="#project-5"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-5-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-5-light.svg"><img src="assets/project-5-light.svg" alt="NIRIKSHA — Cybercrime Analytics preview" width="100%"></picture></a><br>
-<sub><a href="https://github.com/kanwal-vyas/cybercrime-analytics"><b>NIRIKSHA</b></a><br>Data Science / Security<br><a href="#project-5">Details</a> &middot; <a href="https://github.com/kanwal-vyas/cybercrime-analytics">Repo</a></sub>
+<a href="https://github.com/kanwal-vyas/cybercrime-analytics"><b>NIRIKSHA</b></a><br><sub>Data Science / Security<br><a href="#project-5">Details</a> &middot; <a href="https://github.com/kanwal-vyas/cybercrime-analytics">Repo</a></sub>
 </td>
 <td width="33%" align="center" valign="top">
-<a href="#project-6"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-6-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/project-6-light.svg"><img src="assets/project-6-light.svg" alt="ForenSight preview" width="100%"></picture></a><br>
-<sub><a href="https://github.com/kharbashpriyanshu/ForenSight"><b>ForenSight</b></a><br>Digital Forensics<br><a href="#project-6">Details</a> &middot; <a href="https://github.com/kharbashpriyanshu/ForenSight">Repo</a></sub>
+<a href="https://github.com/kharbashpriyanshu/ForenSight"><b>ForenSight</b></a><br><sub>Digital Forensics<br><a href="#project-6">Details</a> &middot; <a href="https://github.com/kharbashpriyanshu/ForenSight">Repo</a></sub>
 </td>
 </tr>
 </table>
@@ -232,20 +226,12 @@ Designing REST APIs, database schemas, authentication filters, and real-time or 
 
 ### [Academic Resource Hub](https://github.com/kanwal-vyas/Academic-Resource-Hub)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/project-1-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/project-1-light.svg">
-  <img src="assets/project-1-light.svg" alt="Academic Resource Hub preview" width="360" align="right">
-</picture>
-
 A full-stack academic resource-sharing monorepo built for Rashtriya Raksha University with AI-assisted PDF summarization, OCR extraction, contextual chat, Socket.IO course notifications, an admin verification queue, and analytics.
 
 **Category:** Full-Stack Development / AI<br>
 **Stack:** JavaScript, React 19, Vite, Node.js, Express 5, PostgreSQL, Supabase, Socket.IO, Google Generative AI, OpenAI SDK, Tesseract.js, PDF.js, Cloudinary
 
 <a href="https://github.com/kanwal-vyas/Academic-Resource-Hub">Repository</a>
-
-<br clear="right">
 
 <details>
 <summary><b>Architecture &amp; implementation</b></summary>
@@ -263,20 +249,12 @@ A full-stack academic resource-sharing monorepo built for Rashtriya Raksha Unive
 
 ### [AEGIS — Agentic Fraud Investigation](https://github.com/kanwal-vyas/agentic-fraud-investigation)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/project-2-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/project-2-light.svg">
-  <img src="assets/project-2-light.svg" alt="AEGIS — Agentic Fraud Investigation preview" width="360" align="right">
-</picture>
-
 An evidence-grounded agentic fraud investigation system (TigerGraph HHGOA Challenge — Task 4) combining graph traversal over TigerGraph, typed Model Context Protocol (MCP) tools, and GraphRAG precedent synthesis under an explicit human authorization boundary.
 
 **Category:** Cybersecurity / Agentic AI<br>
 **Stack:** Python, FastAPI, TigerGraph (`pyTigerGraph`), MCP (`mcp`), Sentence Transformers, Google GenAI, OpenAI SDK, Pandas, NumPy, Pytest
 
 <a href="https://github.com/kanwal-vyas/agentic-fraud-investigation">Repository</a>&emsp;&middot;&emsp;<a href="https://agentic-fraud-investigation.onrender.com/">Live demo</a>&emsp;&middot;&emsp;<a href="https://youtu.be/0oeTPoTNVy4">Video</a>&emsp;&middot;&emsp;<a href="https://dev.to/kanwalvyas/building-aegis-an-agentic-fraud-investigation-system-with-tigergraph-mcp-and-graphrag-521f">Article</a>
-
-<br clear="right">
 
 <details>
 <summary><b>Architecture &amp; implementation</b></summary>
@@ -294,20 +272,12 @@ An evidence-grounded agentic fraud investigation system (TigerGraph HHGOA Challe
 
 ### [RAG Knowledge Interface](https://github.com/kanwal-vyas/rag-knowledge-interface)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/project-3-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/project-3-light.svg">
-  <img src="assets/project-3-light.svg" alt="RAG Knowledge Interface preview" width="360" align="right">
-</picture>
-
 A voice-enabled Hindi–English retrieval-augmented generation prototype (HH Goa 2026 — Task 2) over `ai4bharat/MSMARCO-XI`, pairing Sarvam speech-to-text with hybrid BM25 + `bge-m3`/Qdrant retrieval and grounded LLM generation.
 
 **Category:** Generative AI / RAG<br>
 **Stack:** Python 3.12, FastAPI, Qdrant, Sentence Transformers (`bge-m3`), `rank-bm25`, Sarvam STT, DeepSeek & Gemini, TypeScript, React 19, Vite, Tailwind CSS, Radix UI
 
 <a href="https://github.com/kanwal-vyas/rag-knowledge-interface">Repository</a>&emsp;&middot;&emsp;<a href="https://hh-goa-rag-2026.vercel.app/">Live demo</a>&emsp;&middot;&emsp;<a href="https://github.com/kanwal-vyas/rag-knowledge-interface/blob/main/docs/ARCHITECTURE.md">Architecture</a>
-
-<br clear="right">
 
 <details>
 <summary><b>Architecture &amp; implementation</b></summary>
@@ -325,20 +295,12 @@ A voice-enabled Hindi–English retrieval-augmented generation prototype (HH Goa
 
 ### [VoxPlan](https://github.com/kanwal-vyas/VoxPlan)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/project-4-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/project-4-light.svg">
-  <img src="assets/project-4-light.svg" alt="VoxPlan preview" width="360" align="right">
-</picture>
-
 A local-first adaptive calendar and task-scheduling application pairing deterministic DAG scheduling and browser `IndexedDB` persistence with a FastAPI + scikit-learn delay-risk microservice and Web Speech API dictation.
 
 **Category:** Software Development / Machine Learning<br>
 **Stack:** JavaScript, React 19, Vite, GSAP, IndexedDB, Web Speech API, Python 3.12, FastAPI, scikit-learn, Pandas, NumPy, Joblib, Docker, Pytest
 
 <a href="https://github.com/kanwal-vyas/VoxPlan">Repository</a>&emsp;&middot;&emsp;<a href="https://voxplan-u31l.onrender.com/">Live demo</a>&emsp;&middot;&emsp;<a href="https://voxplan-api.onrender.com/docs">API docs</a>
-
-<br clear="right">
 
 <details>
 <summary><b>Architecture &amp; implementation</b></summary>
@@ -356,20 +318,12 @@ A local-first adaptive calendar and task-scheduling application pairing determin
 
 ### [NIRIKSHA — Cybercrime Analytics](https://github.com/kanwal-vyas/cybercrime-analytics)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/project-5-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/project-5-light.svg">
-  <img src="assets/project-5-light.svg" alt="NIRIKSHA — Cybercrime Analytics preview" width="360" align="right">
-</picture>
-
 An analytical workstation examining Indian cybercrime datasets (NCRB 2023 and 2018–2022 Rajya Sabha panel data) across 36 States/UTs using statistical analysis, association rule mining, clustering, regression, anomaly detection, and Power BI semantic modeling.
 
 **Category:** Data Science / Cybersecurity<br>
 **Stack:** Python, FastAPI, Pandas, NumPy, scikit-learn, `mlxtend`, Matplotlib, Seaborn, SQLite, Jupyter, React 19, Vite, Power BI, Docker, Nginx
 
 <a href="https://github.com/kanwal-vyas/cybercrime-analytics">Repository</a>&emsp;&middot;&emsp;<a href="https://github.com/kanwal-vyas/cybercrime-analytics/blob/main/PROJECT_FINAL_AUDIT.md">Audit report</a>
-
-<br clear="right">
 
 <details>
 <summary><b>Architecture &amp; implementation</b></summary>
@@ -387,20 +341,12 @@ An analytical workstation examining Indian cybercrime datasets (NCRB 2023 and 20
 
 ### [ForenSight](https://github.com/kharbashpriyanshu/ForenSight) <sub>(Collaborator Project)</sub>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/project-6-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/project-6-light.svg">
-  <img src="assets/project-6-light.svg" alt="ForenSight preview" width="360" align="right">
-</picture>
-
 An explainable digital image forensics platform (hosted under a collaborator's GitHub account) featuring multi-modality manipulation analysis, metadata inspection, cryptographic chain of custody, and audit-ready PDF reporting.
 
 **Category:** Digital Forensics<br>
 **Stack:** Python 3.12, FastAPI, SQLAlchemy, Alembic, PostgreSQL, Celery, Redis, OpenCV, Pillow, NumPy, `c2pa-python`, ReportLab, TypeScript, React 19, Vite, Docker, Nginx
 
 <a href="https://github.com/kharbashpriyanshu/ForenSight">Repository</a>&emsp;&middot;&emsp;<a href="https://forensight-frontend-six0.onrender.com">Live demo</a>
-
-<br clear="right">
 
 <details>
 <summary><b>Architecture &amp; implementation</b></summary>
@@ -572,7 +518,7 @@ Open to conversations on cybersecurity, backend and full-stack engineering, data
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg">
-  <img src="assets/footer-light.svg" alt="Line drawing of a lotus seen from above" width="100%">
+  <img src="assets/footer-light.svg" alt="Minimal horizontal section divider" width="100%">
 </picture>
 
 <p><em>Curious about how systems behave, fail, and earn trust—building software where security, evidence, and intelligence meet.</em></p>
