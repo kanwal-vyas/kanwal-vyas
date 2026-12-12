@@ -1,0 +1,58 @@
+name: Refresh profile cards
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Statistics, dark
+        uses: readme-tools/github-readme-stats-action@v1
+        with:
+          card: stats
+          path: profile/stats-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&hide_border=true&bg_color=0E0D11&title_color=C98FA3&text_color=F2EDEC&icon_color=D9B25F
+
+      - name: Statistics, light
+        uses: readme-tools/github-readme-stats-action@v1
+        with:
+          card: stats
+          path: profile/stats-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&hide_border=true&bg_color=F8F4ED&title_color=A9606F&text_color=26232A&icon_color=B8892F
+
+      - name: Languages, dark
+        uses: readme-tools/github-readme-stats-action@v1
+        with:
+          card: top-langs
+          path: profile/langs-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=6&hide_border=true&bg_color=0E0D11&title_color=C98FA3&text_color=F2EDEC
+
+      - name: Languages, light
+        uses: readme-tools/github-readme-stats-action@v1
+        with:
+          card: top-langs
+          path: profile/langs-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=6&hide_border=true&bg_color=F8F4ED&title_color=A9606F&text_color=26232A
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile
+          git diff --cached --quiet || (git commit -m "Refresh profile cards" && git push)
