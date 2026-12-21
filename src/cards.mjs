@@ -93,54 +93,67 @@ function whoami(t) {
   });
 }
 
-function status(t) {
+// The status grid gets its own warm palette so it reads as a separate block from the cool project cards.
+const WARM = {
+  dark: { card: '#100C0B', orbs: ['#F97316', '#E11D48', '#F59E0B', '#DB2777'] },
+  light: { card: '#FCF8F4', orbs: ['#FDBA74', '#FDA4AF', '#FCD34D', '#F9A8D4'] },
+};
+
+function status(base) {
+  const t = { ...base, ...WARM[base.name] };
   const c = new Canvas(t, 's');
   const cols = 3;
-  const gap = 14;
-  const cw = (W - 2 * M - gap * (cols - 1)) / cols;
-  const ch = 128;
+  const gap = 10;
+  const pad = 20;
+  const cw = (W - 2 * pad - gap * (cols - 1)) / cols;
+  const ch = 100;
   const rows = Math.ceil(STATUS.length / cols);
-  const h = 28 * 2 + rows * ch + (rows - 1) * gap;
+  const h = pad * 2 + rows * ch + (rows - 1) * gap;
   return c.render({
     w: W,
     h,
     title: STATUS.map((s) => `${s.eyebrow.toLowerCase()}: ${s.title}, ${s.lines.join(', ')}`).join('. ') + '.',
-    orbs: (c) => c.orb(90, h, 240, 110, 3, 'dr1', -3) + c.orb(720, 0, 240, 100, 1, 'dr3', -7) + c.orb(420, h / 2, 200, 90, 2, 'dr2', -5),
+    orbs: (c) => c.orb(80, h, 240, 100, 0, 'dr1', -3) + c.orb(740, 0, 240, 90, 1, 'dr3', -7) + c.orb(420, h / 2, 200, 80, 2, 'dr2', -5),
     body: (c) =>
       STATUS.map((s, i) => {
-        const x = M + (i % cols) * (cw + gap);
-        const y = 28 + Math.floor(i / cols) * (ch + gap);
+        const x = pad + (i % cols) * (cw + gap);
+        const y = pad + Math.floor(i / cols) * (ch + gap);
+        const col = color(t, s.color);
         return (
-          c.glassRect(x, y, cw, ch, 14) +
-          c.text(s.eyebrow, { x: x + 18, y: y + 26, size: 11, weight: 600, fill: t.t3, tracking: 1.8 }) +
-          c.text(s.title, { x: x + 18, y: y + 54, size: 18, weight: 700, fill: t.t1 }) +
+          c.glassRect(x, y, cw, ch, 12) +
+          `<rect x="${x + 14}" y="${y + 12}" width="22" height="3" rx="1.5" fill="${col}"/>` +
+          c.text(s.eyebrow, { x: x + 44, y: y + 17, size: 10, weight: 600, fill: t.t3, tracking: 1.6 }) +
+          c.text(s.title, { x: x + 14, y: y + 40, size: 15.5, weight: 700, fill: t.t1 }) +
           s.lines
-            .map((ln, j) =>
-              c.text(ln, { x: x + 18, y: y + 78 + j * 19, size: 13, weight: j ? 500 : 600, fill: j ? t.t2 : color(t, s.color) }),
-            )
+            .map((ln, j) => c.text(ln, { x: x + 14, y: y + 59 + j * 16, size: 12, weight: j ? 500 : 600, fill: j ? t.t2 : col }))
             .join('')
         );
       }).join(''),
   });
 }
 
+// Section titles are numbered banners so each part of the page has a clear start.
 function heading(t, key) {
   const c = new Canvas(t, `hd${key}`);
+  const keys = Object.keys(HEADINGS);
   const { text, note } = HEADINGS[key];
-  const grad = c.gradient([t.t1, t.violet], { y2: 0 });
+  const num = String(keys.indexOf(key) + 1).padStart(2, '0');
+  const h = 64;
+  const band = c.gradient([t.cyan, t.violet, t.pink], { y2: 0 });
   return c.render({
     w: W,
-    h: 76,
+    h,
     frame: false,
-    title: text,
+    title: `Section ${num}: ${text}`,
     body: (c) => {
-      const r = c.run(text, { x: 8, y: 46, size: 26, weight: 700, fill: grad, tracking: -0.5 });
-      const lineGrad = c.gradient([t.cyan, t.violet, t.pink], { y2: 0 });
+      const numW = 64;
       return (
-        r.svg +
-        c.text(`// ${note}`, { x: r.width + 24, y: 45, size: 13, family: 'mono', weight: 400, fill: t.t3 }) +
-        `<rect x="8" y="60" width="${W - 16}" height="2" rx="1" fill="${t.edge}" opacity="${t.edgeOpacity}"/>` +
-        `<rect x="8" y="59" width="${r.width}" height="4" rx="2" fill="${lineGrad}"/>`
+        `<rect x="1" y="1" width="${W - 2}" height="${h - 2}" rx="14" fill="${t.card}"/>` +
+        `<rect x="1" y="1" width="${W - 2}" height="${h - 2}" rx="14" fill="${band}" fill-opacity="${t.name === 'dark' ? 0.1 : 0.08}" stroke="${band}" stroke-opacity=".55" stroke-width="1.5"/>` +
+        `<path d="M15 1H${numW}V${h - 1}H15A14 14 0 0 1 1 ${h - 15}V15A14 14 0 0 1 15 1Z" fill="${c.gradient([t.cyan, t.violet])}"/>` +
+        c.text(num, { x: numW / 2 + 1, y: h / 2 + 7, size: 20, family: 'mono', weight: 700, fill: t.card, anchor: 'middle' }) +
+        c.text(text, { x: numW + 22, y: h / 2 + 8, size: 22, weight: 700, fill: t.t1, tracking: -0.4 }) +
+        c.text(`// ${note}`, { x: W - 24, y: h / 2 + 5, size: 12.5, family: 'mono', weight: 400, fill: t.t3, anchor: 'end' })
       );
     },
   });
