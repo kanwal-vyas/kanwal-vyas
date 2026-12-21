@@ -1,0 +1,48 @@
+import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { optimize } from 'svgo';
+import { THEMES } from './tokens.mjs';
+import { allCards } from './cards.mjs';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const out = join(root, 'assets');
+
+// Keep ids, <title>, the inline <style> and offset-path styles intact; only minify.
+const svgoConfig = {
+  multipass: true,
+  floatPrecision: 2,
+  plugins: [
+    {
+      name: 'preset-default',
+      params: {
+        overrides: {
+          cleanupIds: false,
+          inlineStyles: false,
+          minifyStyles: false,
+          removeTitle: false,
+          removeUnknownsAndDefaults: false,
+          convertShapeToPath: false,
+          mergePaths: false,
+          collapseGroups: false,
+          convertPathData: false,
+        },
+      },
+    },
+  ],
+};
+
+rmSync(out, { recursive: true, force: true });
+let count = 0;
+let bytes = 0;
+for (const theme of Object.values(THEMES)) {
+  for (const [name, svg] of Object.entries(allCards(theme))) {
+    const file = join(out, `${name}.${theme.name}.svg`);
+    mkdirSync(dirname(file), { recursive: true });
+    const { data } = optimize(svg, { ...svgoConfig, path: file });
+    writeFileSync(file, data);
+    count += 1;
+    bytes += Buffer.byteLength(data);
+  }
+}
+console.log(`Wrote ${count} SVGs (${(bytes / 1024).toFixed(1)} KB) to assets/`);
