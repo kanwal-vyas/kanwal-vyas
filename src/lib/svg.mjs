@@ -89,7 +89,7 @@ export class Canvas {
     return `url(#${id})`;
   }
 
-  pill(x, y, label, color, { size = 15, h = 34, padX = 14, weight = 600, solid = true } = {}) {
+  pill(x, y, label, color, { size = 13.5, h = 30, padX = 14, weight = 600, solid = true } = {}) {
     const w = Math.round(measure(label, { size, weight }) + padX * 2);
     const base = solid ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="${this.t.card}"/>` : '';
     const svg =
@@ -99,7 +99,7 @@ export class Canvas {
     return { svg, w };
   }
 
-  pillRow(x, y, items, { maxX = 752, gap = 10, rowGap = 10, size = 15, h = 34 } = {}) {
+  pillRow(x, y, items, { maxX = 752, gap = 8, rowGap = 8, size = 13.5, h = 30 } = {}) {
     let cx = x;
     let cy = y;
     let out = '';
@@ -117,18 +117,18 @@ export class Canvas {
 
   // A left-to-right flow of steps inside a glass panel; a dot travels the connectors.
   // step: {label, color} | {parallel: [{label,color},{label,color}]} | {gate: true, label}
-  flow(steps, { x = 48, y, w = 704, h = 96 } = {}) {
+  flow(steps, { x = 48, y, w = 704, h = 84 } = {}) {
     const t = this.t;
     const cy = y + h / 2;
-    const ph = 36;
-    let size = 14;
+    const ph = 32;
+    let size = 13.5;
     const widthOf = (s) => {
       if (s.parallel) return Math.max(...s.parallel.map((p) => Math.round(measure(p.label, { size, weight: 600 }) + 26)));
       return Math.round(measure(s.label, { size, weight: 600 }) + 26) + (s.gate ? 22 : 0);
     };
     const gap = () => 18;
     let total;
-    for (; size >= 12; size -= 1) {
+    for (; size >= 11.5; size -= 0.5) {
       total = steps.reduce((sum, s) => sum + widthOf(s), 0) + gap() * (steps.length - 1);
       if (total <= w - 32) break;
     }
@@ -143,7 +143,7 @@ export class Canvas {
         [-25, 25].forEach((off, i) => {
           const p = s.parallel[i];
           const pw = Math.round(measure(p.label, { size, weight: 600 }) + 26);
-          pills += this.pill(px + (sw - pw) / 2, cy + off - 16, p.label, p.color, { size, h: 32, padX: 13 }).svg;
+          pills += this.pill(px + (sw - pw) / 2, cy + off - 15, p.label, p.color, { size, h: 30, padX: 13 }).svg;
         });
         segs.push({ start: px, end: px + sw, parallel: true });
       } else if (s.gate) {

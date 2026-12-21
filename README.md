@@ -22,7 +22,7 @@ Hi, I'm Kanwal 👋 I study cybersecurity at Rashtriya Raksha University and dat
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/status.dark.svg">
-  <img src="assets/status.light.svg" width="800" alt="Now: semester 6, BTech CSE in cybersecurity at Rashtriya Raksha University. Lately: TigerGraph challenge at Hacker House Goa, shortlisted, 2026. Off-screen: drama club treasurer and scripting team co-lead.">
+  <img src="assets/status.light.svg" width="800" alt="Now: semester 6, BTech CSE in cybersecurity at Rashtriya Raksha University. Also: IIT Madras BS in Data Science, foundation year done. Lately: TigerGraph challenge at Hacker House Goa, shortlisted, 2026. House roles: Sundarbans House, IITM BS, GHC member and outreach core team member since August 2026. Internship: Intern at Asite, Ahmedabad, July to August 2026. Off-screen: Head of Finance at Qalavant, the drama and films club at RRU, July 2025 to July 2026.">
 </picture>
 
 <br><br>
@@ -147,7 +147,8 @@ Internship work on FeedbackHub, a feedback app with student and admin roles: JWT
 
 - 🏗️ **TigerGraph × Hacker House Goa 2026**: shortlisted; built AEGIS and the RAG interface for the challenge tasks.
 - 💡 **Smart India Hackathon 2026**: took part with a project team.
-- 🎭 **Drama Club**: treasurer. Spreadsheets and stage lights, both.
+- 🏠 **Sundarbans House, IITM BS**: GHC member and outreach core team member, since August 2026.
+- 🎭 **Qalavant, the drama and films club at RRU**: head of finance, July 2025 – July 2026. Spreadsheets and stage lights, both.
 - ✍️ **Scripting Team**: co-lead, writing for the stage instead of the terminal.
 
 <br>

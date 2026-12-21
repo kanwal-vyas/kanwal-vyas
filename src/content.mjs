@@ -32,8 +32,11 @@ export const WHOAMI = [
 
 export const STATUS = [
   { eyebrow: 'NOW', title: 'Semester 6', lines: ['BTech CSE · Cybersecurity', 'Rashtriya Raksha University'], color: 'cyan' },
-  { eyebrow: 'LATELY', title: 'Hacker House Goa', lines: ['TigerGraph challenge', 'shortlisted · 2026'], color: 'violet' },
-  { eyebrow: 'OFF-SCREEN', title: 'Drama club', lines: ['treasurer', 'scripting team co-lead'], color: 'pink' },
+  { eyebrow: 'ALSO', title: 'IIT Madras', lines: ['BS Data Science', 'foundation year done'], color: 'violet' },
+  { eyebrow: 'LATELY', title: 'Hacker House Goa', lines: ['TigerGraph challenge', 'shortlisted · 2026'], color: 'amber' },
+  { eyebrow: 'HOUSE ROLES', title: 'Sundarbans House', lines: ['GHC member', 'outreach core team', 'IITM BS · Aug 2026 – now'], color: 'green' },
+  { eyebrow: 'INTERNSHIP', title: 'Asite', lines: ['Intern', 'Ahmedabad · Jul – Aug 2026'], color: 'blue' },
+  { eyebrow: 'OFF-SCREEN', title: 'Qalavant', lines: ['Head of Finance', 'drama & films club, RRU', 'Jul 2025 – Jul 2026'], color: 'pink' },
 ];
 
 export const HEADINGS = {
@@ -71,7 +74,7 @@ export const PROJECTS = [
       { label: 'RRF fusion', color: 'pink' },
       { label: 'Grounded answer', color: 'green' },
     ],
-    flowHeight: 112,
+    flowHeight: 104,
     stack: [['Python', 'blue'], ['FastAPI', 'green'], ['Qdrant', 'pink'], ['bge-m3', 'violet'], ['Sarvam STT', 'cyan']],
     repo: 'https://github.com/kanwal-vyas/rag-knowledge-interface',
   },
@@ -87,7 +90,7 @@ export const PROJECTS = [
       { label: 'FastAPI', color: 'green' },
       { label: 'Workstation', color: 'cyan' },
     ],
-    flowHeight: 112,
+    flowHeight: 104,
     stack: [['Python', 'blue'], ['scikit-learn', 'amber'], ['SQLite', 'cyan'], ['FastAPI', 'green'], ['React', 'violet']],
     repo: 'https://github.com/kanwal-vyas/cybercrime-analytics',
   },

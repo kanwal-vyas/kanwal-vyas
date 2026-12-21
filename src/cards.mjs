@@ -18,17 +18,17 @@ function hero(t) {
     streaks: (c) => c.streak(66, 260, 'st') + c.streak(300, 320, 'st2'),
     body: (c) => {
       const grad = c.gradient([t.cyan, t.violet, t.pink]);
-      const rows = c.pillRow(M, 200, HERO.interests.map(([l, k]) => [l, color(t, k)]));
+      const rows = c.pillRow(M, 196, HERO.interests.map(([l, k]) => [l, color(t, k)]), { size: 14, h: 32 });
       return (
         c.orb(M + 50, 114, 90, 90, 1, 'glow', -1) +
         `<rect x="${M}" y="64" width="100" height="100" rx="28" fill="${t.glass}" fill-opacity="${t.glassOpacity}" stroke="${grad}" stroke-width="2.5"/>` +
         c.text('KV', { x: M + 50, y: 129, size: 42, weight: 700, fill: grad, anchor: 'middle', tracking: -1 }) +
         c.text(HERO.name, { x: 172, y: 114, size: 50, weight: 700, fill: t.t1, tracking: -1.5 }) +
-        c.text(HERO.tagline, { x: 174, y: 152, size: 19, weight: 500, fill: t.t2 }) +
+        c.text(HERO.tagline, { x: 174, y: 150, size: 17, weight: 500, fill: t.t2 }) +
         rows.svg +
-        c.text('~/kanwal $', { x: M, y: 290, size: 16, family: 'mono', weight: 500, fill: t.green }) +
-        c.text(HERO.prompt, { x: M + 108, y: 290, size: 16, family: 'mono', weight: 400, fill: t.t2 }) +
-        `<rect class="blink" x="${M + 108 + c.measure(HERO.prompt, { size: 16, family: 'mono', weight: 400 }) + 6}" y="276" width="9" height="18" fill="${t.cyan}"/>`
+        c.text('~/kanwal $', { x: M, y: 290, size: 14, family: 'mono', weight: 500, fill: t.green }) +
+        c.text(HERO.prompt, { x: M + 96, y: 290, size: 14, family: 'mono', weight: 400, fill: t.t2 }) +
+        `<rect class="blink" x="${M + 96 + c.measure(HERO.prompt, { size: 14, family: 'mono', weight: 400 }) + 6}" y="278" width="8" height="15" fill="${t.cyan}"/>`
       );
     },
   });
@@ -54,8 +54,8 @@ function button(t, label, hue) {
 
 function whoami(t) {
   const c = new Canvas(t, 'w');
-  const lineH = 32;
-  const top = 92;
+  const lineH = 25;
+  const top = 84;
   const h = top + WHOAMI.length * lineH + 30;
   return c.render({
     w: W,
@@ -68,48 +68,57 @@ function whoami(t) {
       let out =
         c.glassRect(M - 24, 24, W - 2 * (M - 24), h - 48, 14) +
         [t.red, t.amber, t.green].map((col, i) => `<circle cx="${M + i * 20}" cy="50" r="6" fill="${col}" opacity=".9"/>`).join('') +
-        c.text('kanwal@rru: ~', { x: W / 2, y: 55, size: 14, family: 'mono', weight: 500, fill: t.t3, anchor: 'middle' }) +
+        c.text('kanwal@rru: ~', { x: W / 2, y: 54, size: 12, family: 'mono', weight: 500, fill: t.t3, anchor: 'middle' }) +
         `<line x1="${M - 24}" y1="70" x2="${W - M + 24}" y2="70" stroke="${t.edge}" stroke-opacity="${t.edgeOpacity}"/>`;
       WHOAMI.forEach((ln, i) => {
         const y = top + 8 + i * lineH;
-        const o = { size: 18, family: 'mono', weight: 400 };
+        const o = { size: 14.5, family: 'mono', weight: 400 };
         if (ln.cmd) {
-          out += c.text('$', { ...o, x: M, y, weight: 500, fill: t.green }) + c.text(ln.cmd, { ...o, x: M + 24, y, weight: 500, fill: t.t1 });
+          out += c.text('$', { ...o, x: M, y, weight: 500, fill: t.green }) + c.text(ln.cmd, { ...o, x: M + 20, y, weight: 500, fill: t.t1 });
         } else if (ln.dirs) {
           let x = M;
           for (const [d, k] of ln.dirs) {
             const r = c.run(d, { ...o, x, y, fill: color(t, k) });
             out += r.svg;
-            x += r.width + 22;
+            x += r.width + 18;
           }
         } else {
           out += c.text(ln.out, { ...o, x: M, y, fill: t.t2 });
         }
       });
       const lastY = top + 8 + (WHOAMI.length - 1) * lineH;
-      const endX = M + c.measure(WHOAMI[WHOAMI.length - 1].out, { size: 18, family: 'mono', weight: 400 }) + 8;
-      return out + `<rect class="blink" x="${endX}" y="${lastY - 15}" width="10" height="20" fill="${t.cyan}"/>`;
+      const endX = M + c.measure(WHOAMI[WHOAMI.length - 1].out, { size: 14.5, family: 'mono', weight: 400 }) + 7;
+      return out + `<rect class="blink" x="${endX}" y="${lastY - 12}" width="8" height="16" fill="${t.cyan}"/>`;
     },
   });
 }
 
 function status(t) {
   const c = new Canvas(t, 's');
-  const cw = (W - 2 * M - 32) / 3;
+  const cols = 3;
+  const gap = 14;
+  const cw = (W - 2 * M - gap * (cols - 1)) / cols;
+  const ch = 128;
+  const rows = Math.ceil(STATUS.length / cols);
+  const h = 28 * 2 + rows * ch + (rows - 1) * gap;
   return c.render({
     w: W,
-    h: 196,
+    h,
     title: STATUS.map((s) => `${s.eyebrow.toLowerCase()}: ${s.title}, ${s.lines.join(', ')}`).join('. ') + '.',
-    orbs: (c) => c.orb(90, 200, 230, 100, 3, 'dr1', -3) + c.orb(720, 0, 230, 90, 1, 'dr3', -7),
+    orbs: (c) => c.orb(90, h, 240, 110, 3, 'dr1', -3) + c.orb(720, 0, 240, 100, 1, 'dr3', -7) + c.orb(420, h / 2, 200, 90, 2, 'dr2', -5),
     body: (c) =>
       STATUS.map((s, i) => {
-        const x = M + i * (cw + 16);
+        const x = M + (i % cols) * (cw + gap);
+        const y = 28 + Math.floor(i / cols) * (ch + gap);
         return (
-          c.glassRect(x, 28, cw, 140, 14) +
-          c.text(s.eyebrow, { x: x + 20, y: 58, size: 13, weight: 600, fill: t.t3, tracking: 2 }) +
-          c.text(s.title, { x: x + 20, y: 92, size: 21, weight: 700, fill: t.t1 }) +
-          c.text(s.lines[0], { x: x + 20, y: 120, size: 15, weight: 600, fill: color(t, s.color) }) +
-          c.text(s.lines[1], { x: x + 20, y: 144, size: 14, weight: 500, fill: t.t2 })
+          c.glassRect(x, y, cw, ch, 14) +
+          c.text(s.eyebrow, { x: x + 18, y: y + 26, size: 11, weight: 600, fill: t.t3, tracking: 1.8 }) +
+          c.text(s.title, { x: x + 18, y: y + 54, size: 18, weight: 700, fill: t.t1 }) +
+          s.lines
+            .map((ln, j) =>
+              c.text(ln, { x: x + 18, y: y + 78 + j * 19, size: 13, weight: j ? 500 : 600, fill: j ? t.t2 : color(t, s.color) }),
+            )
+            .join('')
         );
       }).join(''),
   });
@@ -121,17 +130,17 @@ function heading(t, key) {
   const grad = c.gradient([t.t1, t.violet], { y2: 0 });
   return c.render({
     w: W,
-    h: 88,
+    h: 76,
     frame: false,
     title: text,
     body: (c) => {
-      const r = c.run(text, { x: 8, y: 50, size: 34, weight: 700, fill: grad, tracking: -0.8 });
+      const r = c.run(text, { x: 8, y: 46, size: 26, weight: 700, fill: grad, tracking: -0.5 });
       const lineGrad = c.gradient([t.cyan, t.violet, t.pink], { y2: 0 });
       return (
         r.svg +
-        c.text(`// ${note}`, { x: r.width + 28, y: 49, size: 15, family: 'mono', weight: 400, fill: t.t3 }) +
-        `<rect x="8" y="68" width="${W - 16}" height="2" rx="1" fill="${t.edge}" opacity="${t.edgeOpacity}"/>` +
-        `<rect x="8" y="67" width="${r.width}" height="4" rx="2" fill="${lineGrad}"/>`
+        c.text(`// ${note}`, { x: r.width + 24, y: 45, size: 13, family: 'mono', weight: 400, fill: t.t3 }) +
+        `<rect x="8" y="60" width="${W - 16}" height="2" rx="1" fill="${t.edge}" opacity="${t.edgeOpacity}"/>` +
+        `<rect x="8" y="59" width="${r.width}" height="4" rx="2" fill="${lineGrad}"/>`
       );
     },
   });
@@ -139,8 +148,8 @@ function heading(t, key) {
 
 function project(t, p, index) {
   const c = new Canvas(t, `p${index}`);
-  const fh = p.flowHeight ?? 96;
-  const h = 166 + fh + 92;
+  const fh = p.flowHeight ?? 84;
+  const h = 140 + fh + 92;
   return c.render({
     w: W,
     h,
@@ -152,11 +161,11 @@ function project(t, p, index) {
         s.parallel ? { parallel: s.parallel.map((q) => ({ ...q, color: color(t, q.color) })) } : { ...s, color: color(t, s.color) },
       );
       return (
-        c.text(p.eyebrow, { x: M, y: 56, size: 13, weight: 600, fill: t.t3, tracking: 2 }) +
-        c.text(p.title, { x: M, y: 102, size: 36, weight: 700, fill: t.t1, tracking: -0.6 }) +
-        c.text(p.hook, { x: M, y: 136, size: 18, weight: 500, fill: t.t2 }) +
-        c.flow(flowSteps, { y: 160, h: fh }) +
-        c.pillRow(M, 160 + fh + 30, p.stack.map(([l, k]) => [l, color(t, k)])).svg
+        c.text(p.eyebrow, { x: M, y: 48, size: 11.5, weight: 600, fill: t.t3, tracking: 2 }) +
+        c.text(p.title, { x: M, y: 84, size: 28, weight: 700, fill: t.t1, tracking: -0.5 }) +
+        c.text(p.hook, { x: M, y: 112, size: 15, weight: 500, fill: t.t2 }) +
+        c.flow(flowSteps, { y: 132, h: fh }) +
+        c.pillRow(M, 132 + fh + 24, p.stack.map(([l, k]) => [l, color(t, k)])).svg
       );
     },
   });
@@ -167,13 +176,13 @@ function internship(t) {
   const i = INTERNSHIP;
   let rowsBottom = 0;
   const bodyFn = (c) => {
-    const rows = c.pillRow(M, 172, i.stack.map(([l, k]) => [l, color(t, k)]));
+    const rows = c.pillRow(M, 136, i.stack.map(([l, k]) => [l, color(t, k)]));
     rowsBottom = rows.bottom;
     return (
-      c.text(i.eyebrow, { x: M, y: 56, size: 13, weight: 600, fill: t.t3, tracking: 2 }) +
-      c.text(i.company, { x: M, y: 102, size: 36, weight: 700, fill: t.t1, tracking: -0.6 }) +
-      c.pill(M + c.measure(i.company, { size: 36, weight: 700, tracking: -0.6 }) + 16, 76, i.role, t.green, { size: 15, h: 32 }).svg +
-      c.text(i.line, { x: M, y: 140, size: 18, weight: 500, fill: t.t2 }) +
+      c.text(i.eyebrow, { x: M, y: 48, size: 11.5, weight: 600, fill: t.t3, tracking: 2 }) +
+      c.text(i.company, { x: M, y: 84, size: 28, weight: 700, fill: t.t1, tracking: -0.5 }) +
+      c.pill(M + c.measure(i.company, { size: 28, weight: 700, tracking: -0.5 }) + 14, 63, i.role, t.green, { size: 13, h: 28 }).svg +
+      c.text(i.line, { x: M, y: 112, size: 15, weight: 500, fill: t.t2 }) +
       rows.svg
     );
   };
@@ -191,17 +200,17 @@ function internship(t) {
 
 function toolkit(t) {
   const c = new Canvas(t, 'tk');
-  const labelW = 200;
+  const labelW = 180;
   const draw = (c) => {
     let y = 40;
     let out = '';
     for (const [label, k, items] of TOOLKIT) {
       const col = color(t, k);
-      out += `<circle cx="${M + 5}" cy="${y + 17}" r="5" fill="${col}"/>`;
-      out += c.text(label, { x: M + 20, y: y + 22, size: 15, family: 'mono', weight: 500, fill: t.t2 });
-      const rows = c.pillRow(M + labelW, y, items.map((l) => [l, col]), { size: 14, h: 34, gap: 8, rowGap: 8 });
+      out += `<circle cx="${M + 5}" cy="${y + 15}" r="4.5" fill="${col}"/>`;
+      out += c.text(label, { x: M + 20, y: y + 20, size: 13, family: 'mono', weight: 500, fill: t.t2 });
+      const rows = c.pillRow(M + labelW, y, items.map((l) => [l, col]), { size: 13, h: 30, gap: 8, rowGap: 8 });
       out += rows.svg;
-      y = rows.bottom + 16;
+      y = rows.bottom + 14;
     }
     return { out, bottom: y };
   };
@@ -219,15 +228,15 @@ function footer(t) {
   const c = new Canvas(t, 'ft');
   return c.render({
     w: W,
-    h: 210,
+    h: 180,
     title: `${FOOTER.title} ${FOOTER.line}.`,
-    orbs: (c) => c.orb(400, 210, 360, 120, 1, 'dr1', 0) + c.orb(120, 0, 220, 90, 3, 'dr2', -3) + c.orb(700, 10, 220, 90, 2, 'dr3', -5),
-    streaks: (c) => c.streak(48, 240, 'st') + c.streak(170, 300, 'st2'),
+    orbs: (c) => c.orb(400, 180, 360, 110, 1, 'dr1', 0) + c.orb(120, 0, 220, 90, 3, 'dr2', -3) + c.orb(700, 10, 220, 90, 2, 'dr3', -5),
+    streaks: (c) => c.streak(40, 240, 'st') + c.streak(150, 300, 'st2'),
     body: (c) => {
       const grad = c.gradient([t.cyan, t.violet, t.pink], { y2: 0 });
       return (
-        c.text(FOOTER.title, { x: W / 2, y: 112, size: 44, weight: 700, fill: grad, anchor: 'middle', tracking: -1.2 }) +
-        c.text(FOOTER.line, { x: W / 2, y: 148, size: 17, family: 'mono', weight: 400, fill: t.t2, anchor: 'middle' })
+        c.text(FOOTER.title, { x: W / 2, y: 96, size: 34, weight: 700, fill: grad, anchor: 'middle', tracking: -0.8 }) +
+        c.text(FOOTER.line, { x: W / 2, y: 128, size: 14, family: 'mono', weight: 400, fill: t.t2, anchor: 'middle' })
       );
     },
   });
