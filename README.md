@@ -67,7 +67,7 @@ Hi, I'm Kanwal 👋 I study cybersecurity at Rashtriya Raksha University and dat
 - Association rules (Apriori, FP-Growth), K-Means clustering, regression and classification, and four outlier methods side by side.
 - A read-only FastAPI service feeds a multi-page React analytics workstation; limitations are documented in the repo.
 
-**[Repository](https://github.com/kanwal-vyas/cybercrime-analytics)**
+**[Repository](https://github.com/kanwal-vyas/cybercrime-analytics)** · [Live demo](https://niriksha-frontend.onrender.com/)
 
 <br>
 
