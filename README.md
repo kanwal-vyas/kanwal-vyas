@@ -103,6 +103,19 @@ Hi, I'm Kanwal 👋 I study cybersecurity at Rashtriya Raksha University and dat
 
 **[Repository](https://github.com/kharbashpriyanshu/ForenSight)** · [Live demo](https://forensight-frontend-six0.onrender.com)
 
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects/odyssey.dark.svg">
+  <img src="assets/projects/odyssey.light.svg" width="800" alt="Odyssey: a 3D world you walk through, scored live by code. Journey: the Whispering Grove, Crystal Caverns, the Abyssal Deep and the Ember Wastes, ending at a portal. Stack: React, Three.js with React Three Fiber, Web Audio API, Vite, Cloudflare Pages.">
+</picture>
+
+- Walk through four biomes in the browser with WASD, or an on-screen joystick on phones, guided by a minimap and a lore card for each biome.
+- No audio files: the soundtrack is generated live with the Web Audio API, each biome with its own scale, tempo and reverb, crossfading as you cross over.
+- Rendering quality adapts to the device (memory, CPU cores, screen size), biomes load lazily, and there's a light and a dark mode.
+
+**[Repository](https://github.com/kanwal-vyas/Odyssey)** · [Live demo](https://odyssey-b9e.pages.dev/)
+
 <br><br>
 
 <picture>

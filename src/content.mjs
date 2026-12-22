@@ -138,6 +138,21 @@ export const PROJECTS = [
     stack: [['FastAPI', 'green'], ['React · TypeScript', 'blue'], ['OpenCV', 'cyan'], ['Celery · Redis', 'pink'], ['PostgreSQL', 'violet']],
     repo: 'https://github.com/kharbashpriyanshu/ForenSight',
   },
+  {
+    slug: 'odyssey',
+    title: 'Odyssey',
+    eyebrow: 'WEBGL · EXPLORABLE 3D WORLD',
+    hook: 'a 3d world you walk through, scored live by code.',
+    flow: [
+      { label: 'Whispering Grove', color: 'green' },
+      { label: 'Crystal Caverns', color: 'cyan' },
+      { label: 'Abyssal Deep', color: 'blue' },
+      { label: 'Ember Wastes', color: 'amber' },
+      { label: 'End portal', color: 'violet' },
+    ],
+    stack: [['React', 'violet'], ['Three.js · R3F', 'cyan'], ['Web Audio API', 'pink'], ['Vite', 'amber'], ['Cloudflare Pages', 'green']],
+    repo: 'https://github.com/kanwal-vyas/Odyssey',
+  },
 ];
 
 export const INTERNSHIP = {
