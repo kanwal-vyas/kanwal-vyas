@@ -12,8 +12,8 @@ const SPARKLES = JSON.parse(readFileSync(art('sparkles.json'), 'utf8'));
 export const PANEL = { w: 296, h: 392 };
 
 const STYLE = {
-  dark: { star: '#FFFFFF', halo: '#FFFFFF', haloOpacity: 0.55, size: 1, core: '#FF5CA8', coreOpacity: 0.55, blend: 'screen', glowOpacity: 0.9 },
-  light: { star: '#4F46E5', halo: '#7C3AED', haloOpacity: 0.6, size: 1.25, core: '#F0509A', coreOpacity: 0.32, blend: 'multiply', glowOpacity: 1 },
+  dark: { star: '#FFFFFF', halo: '#FFFFFF', haloOpacity: 0.55, size: 1, core: '#FF5CA8', coreOpacity: 0.55, blend: 'screen', glowOpacity: 0.9, imageBlend: 'normal', glowFeather: 0 },
+  light: { star: '#4F46E5', halo: '#7C3AED', haloOpacity: 0.6, size: 1.25, core: '#F0509A', coreOpacity: 0.32, blend: 'multiply', glowOpacity: 0.7, imageBlend: 'multiply', glowFeather: 22 },
 };
 
 export function lotusPanel(c, t, { x, y, w, h, glow = '' }) {
@@ -30,6 +30,20 @@ export function lotusPanel(c, t, { x, y, w, h, glow = '' }) {
     `<mask id="${fade}" maskUnits="userSpaceOnUse" x="${x}" y="${y}" width="${w}" height="${h}">` +
       `<rect x="${x + 6}" y="${y + 6}" width="${w - 12}" height="${h - 12}" rx="10" fill="#FFFFFF" filter="url(#${soft})"/></mask>`,
   );
+  // Light mode: the image multiplies onto the card, so its white background becomes the card
+  // itself, glows included. The extra colour laid over the artwork then fades in over a wide
+  // margin, so the panel never reads as a tinted rectangle.
+  let glowMask = fade;
+  if (s.glowFeather) {
+    const g = s.glowFeather;
+    const wideSoft = c.uid('lf');
+    c.def(`<filter id="${wideSoft}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${g * 0.7}"/></filter>`);
+    glowMask = c.uid('lm');
+    c.def(
+      `<mask id="${glowMask}" maskUnits="userSpaceOnUse" x="${x}" y="${y}" width="${w}" height="${h}">` +
+        `<rect x="${x + g}" y="${y + g}" width="${w - 2 * g}" height="${h - 2 * g}" rx="${g}" fill="#FFFFFF" filter="url(#${wideSoft})"/></mask>`,
+    );
+  }
   const halo = c.uid('lh');
   c.def(
     `<radialGradient id="${halo}"><stop offset="0" stop-color="${s.halo}" stop-opacity="${s.haloOpacity}"/>` +
@@ -68,13 +82,12 @@ export function lotusPanel(c, t, { x, y, w, h, glow = '' }) {
   const [cx, cy] = at(pts.core[0]);
 
   return (
-    `<g mask="url(#${fade})">` +
-    `<image x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" href="${image(t.name)}"/>` +
+    `<g mask="url(#${fade})" style="mix-blend-mode:${s.imageBlend}">` +
+    `<image x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" href="${image(t.name)}"/></g>` +
     // the card's moving colour, carried across the artwork
-    `<g opacity="${s.glowOpacity}" style="mix-blend-mode:${s.blend}">${glow}</g>` +
+    `<g mask="url(#${glowMask})" opacity="${s.glowOpacity}" style="mix-blend-mode:${s.blend}">${glow}</g>` +
     `<circle class="pulse" cx="${cx}" cy="${cy}" r="40" fill="url(#${core})" style="mix-blend-mode:${s.blend}"/>` +
     beads +
-    glints +
-    `</g>`
+    glints
   );
 }
