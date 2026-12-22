@@ -42,7 +42,7 @@ export const HEADINGS = {
   built: { text: "things i've built", note: 'six projects, every claim checked against the repo' },
   work: { text: "where i've worked", note: 'and where i study' },
   toolkit: { text: 'my toolkit', note: 'grouped by what it is for' },
-  offline: { text: 'off the keyboard', note: 'hackathons, stage and scripts' },
+  progress: { text: 'progress, plotted', note: 'live from github' },
 };
 
 export const PROJECTS = [

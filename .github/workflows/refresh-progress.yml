@@ -1,0 +1,55 @@
+# Keeps the section 04 charts live: every 6 hours, and after each push to main, it fetches public
+# GitHub activity, redraws the charts and commits them only if something changed. Its own commits
+# use the workflow token, which does not start another run. Run it by hand from the Actions tab too.
+name: Refresh progress charts
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-progress
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Fetch public activity
+        run: npm run data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - run: npm run build
+
+      - run: npm test
+
+      - name: Commit if the charts changed
+        run: |
+          git add src/data assets README.md
+          if git diff --cached --quiet; then
+            echo "Charts unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(progress): refresh charts from public GitHub activity"
+          # a push may have landed while this ran
+          git pull --rebase
+          git push

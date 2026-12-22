@@ -32,8 +32,10 @@ function styles(t) {
 .glint{animation:glint 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center;opacity:0}
 @keyframes glint{0%,72%,100%{opacity:0;transform:scale(.3) rotate(0deg)}84%{opacity:1;transform:scale(1) rotate(45deg)}}
 .pulse{animation:pulse 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.cm{animation:cm 4.5s linear infinite}
+@keyframes cm{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
 @keyframes pulse{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
-@media (prefers-reduced-motion:reduce){.dr1,.dr2,.dr3,.hue,.st,.st2,.dot,.gate,.blink,.glow,.tw,.glint,.pulse{animation:none}.st,.st2,.dot{display:none}}
+@media (prefers-reduced-motion:reduce){.dr1,.dr2,.dr3,.hue,.st,.st2,.dot,.gate,.blink,.glow,.tw,.glint,.pulse,.cm{animation:none}.st,.st2,.dot,.cm{display:none}}
 </style>`;
 }
 

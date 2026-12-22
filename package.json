@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "build": "node src/build.mjs",
-    "test": "node --test \"test/**/*.test.mjs\""
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "data": "node scripts/fetch_progress.mjs"
   },
   "license": "UNLICENSED",
   "devDependencies": {

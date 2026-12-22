@@ -136,15 +136,24 @@ Internship work on FeedbackHub, a feedback app with student and admin roles: JWT
 <br><br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/headings/offline.dark.svg">
-  <img src="assets/headings/offline.light.svg" width="800" alt="Off the keyboard: hackathons, stage and scripts">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/headings/progress.dark.svg">
+  <img src="assets/headings/progress.light.svg" width="800" alt="Progress, plotted: live from my public GitHub">
 </picture>
 
-- 🏗️ **TigerGraph × Hacker House Goa 2026**: shortlisted; built AEGIS and the RAG interface for the challenge tasks.
-- 💡 **Smart India Hackathon 2026**: took part with a project team.
-- 🏠 **Sundarbans House, IITM BS**: GHC member and outreach core team member, since August 2026.
-- 🎭 **Qalavant, the drama and films club at RRU**: head of finance, July 2025 – July 2026. Spreadsheets and stage lights, both.
-- ✍️ **Scripting Team**: co-lead, writing for the stage instead of the terminal.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/progress/calendar.dark.svg">
+  <img src="assets/progress/calendar.light.svg" width="800" alt="Contribution calendar for the last 12 months: 622 contributions across 71 days, longest streak 18 days (3 Oct to 20 Oct), busiest day 46 on 22 Aug, 11 new public repos.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/progress/climb.dark.svg">
+  <img src="assets/progress/climb.light.svg" width="800" alt="Running total of public contributions over the last 12 months: 45 in the first six months, 622 by 22 Dec. The July and August 2026 internship at Asite is shaded. Dots mark 11 new public repos, including Academic Resource Hub, Hacker House Goa, AEGIS and NIRIKSHA, and VoxPlan.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/progress/mix.dark.svg">
+  <img src="assets/progress/mix.light.svg" width="800" alt="Share of code in my public repos by bytes: JavaScript 56.5%, Python 26.3%, Jupyter Notebook 6.2%, CSS 5.4%, TypeScript 4.7%, Other 1%. Contributions by weekday over the last 12 months: Mon 47, Tue 89, Wed 88, Thu 134, Fri 112, Sat 109, Sun 43.">
+</picture>
 
 <br>
 

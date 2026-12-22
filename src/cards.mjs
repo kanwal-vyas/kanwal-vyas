@@ -1,5 +1,6 @@
 import { Canvas } from './lib/svg.mjs';
 import { lotusPanel, PANEL } from './lotus.mjs';
+import { progressCards } from './progress.mjs';
 import { WIDTH as W, MARGIN as M } from './tokens.mjs';
 import { HERO, WHOAMI, STATUS, HEADINGS, PROJECTS, INTERNSHIP, TOOLKIT, FOOTER } from './content.mjs';
 
@@ -263,6 +264,7 @@ export function allCards(t) {
     ...Object.fromEntries(PROJECTS.map((p, i) => [`projects/${p.slug}`, project(t, p, i)])),
     internship: internship(t),
     toolkit: toolkit(t),
+    ...progressCards(t),
     footer: footer(t),
   };
 }

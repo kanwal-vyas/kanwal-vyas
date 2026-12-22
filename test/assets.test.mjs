@@ -11,7 +11,10 @@ const assetsDir = join(root, 'assets');
 const PER_FILE_BUDGET = 40 * 1024;
 // The header carries the rendered lotus plate and the terminal, so it gets a larger allowance.
 const HERO_BUDGET = 150 * 1024;
-const PER_THEME_BUDGET = 500 * 1024;
+// The live charts redraw every few hours and their labels change with the data, so they get headroom.
+const CHART_BUDGET = 48 * 1024;
+// Raised from 500 KB when section 04 gained three chart cards (about 100 KB per theme, mostly text outlines).
+const PER_THEME_BUDGET = 600 * 1024;
 
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -73,7 +76,11 @@ test('assets stay within size budgets', () => {
   const totals = { dark: 0, light: 0 };
   for (const file of svgs) {
     const size = statSync(file).size;
-    const budget = /[\\/]hero\.(dark|light)\.svg$/.test(file) ? HERO_BUDGET : PER_FILE_BUDGET;
+    const budget = /[\\/]hero\.(dark|light)\.svg$/.test(file)
+      ? HERO_BUDGET
+      : /[\\/]progress[\\/]/.test(file)
+        ? CHART_BUDGET
+        : PER_FILE_BUDGET;
     assert.ok(size <= budget, `${file} is ${size} bytes`);
     totals[file.endsWith('.dark.svg') ? 'dark' : 'light'] += size;
   }
@@ -114,4 +121,18 @@ test('README pictures offer both theme variants', () => {
 
 test('README has no markdown images from remote hosts', () => {
   assert.ok(!/!\[[^\]]*\]\(https?:/.test(readme));
+});
+
+// The charts' numbers change on every refresh; the README must describe what they show now.
+test('README alt text for each live chart matches the chart', () => {
+  const decode = (str) => str.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+  const charts = svgs.filter((f) => /[\\/]progress[\\/][^\\/]+\.light\.svg$/.test(f));
+  assert.ok(charts.length > 0, 'no progress charts were built');
+  for (const file of charts) {
+    const name = file.replace(/\\/g, '/').match(/assets\/(progress\/[^/]+)\.light\.svg$/)[1];
+    const title = decode(readFileSync(file, 'utf8').match(/<title>([^<]*)<\/title>/)[1]);
+    const alt = readme.match(new RegExp(`<img src="assets/${name}\\.light\\.svg"[^>]*alt="([^"]*)"`))?.[1];
+    assert.ok(alt, `README has no image for ${name}`);
+    assert.equal(decode(alt), title, `README alt for ${name} is out of date`);
+  }
 });
