@@ -4,10 +4,15 @@
 // The build reads only that file, so builds stay offline and the profile never calls GitHub live.
 //
 // Run: npm run data   (then npm run build). The refresh-progress workflow runs both every 6 hours.
+//
+// If the calendar cannot be read, or reads far lower than the data already saved, it retries and then
+// keeps the saved data rather than publishing a broken chart. After a genuine large drop (a big repo
+// deleted or made private), accept it with: ACCEPT_DROP=1 npm run data
 
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseCalendar, compareWithPrevious } from '../src/calendar.mjs';
 
 const USER = 'kanwal-vyas';
 // The profile repo itself only holds this generator, so it is left out of the language mix.
@@ -27,35 +32,49 @@ async function get(url, as = 'json') {
   return as === 'json' ? res.json() : res.text();
 }
 
-// Each calendar cell carries its date and an id; the matching tooltip holds the count.
-function parseCalendar(html) {
-  const tips = new Map();
-  for (const m of html.matchAll(/<tool-tip[^>]*for="([^"]+)"[^>]*>([^<]*)<\/tool-tip>/g)) {
-    const n = m[2].match(/^(\d+) contribution/);
-    tips.set(m[1], n ? Number(n[1]) : 0);
-  }
-  const days = [];
-  for (const m of html.matchAll(/<td\b[^>]*>/g)) {
-    const tag = m[0];
-    const date = tag.match(/data-date="(\d{4}-\d\d-\d\d)"/)?.[1];
-    const id = tag.match(/id="([^"]+)"/)?.[1];
-    if (date && id) days.push([date, tips.get(id) ?? 0]);
-  }
-  return days;
-}
+const ATTEMPTS = 4;
+const RETRY_WAIT_MS = Number(process.env.RETRY_WAIT_MS ?? 30_000);
 
 const user = await get(`https://api.github.com/users/${USER}`);
 const today = new Date().toISOString().slice(0, 10);
 const firstYear = Number(user.created_at.slice(0, 4));
 const lastYear = Number(today.slice(0, 4));
+const saved = existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')).days : [];
 
-const byDate = new Map();
-for (let year = firstYear; year <= lastYear; year++) {
-  const html = await get(`https://github.com/users/${USER}/contributions?from=${year}-01-01&to=${year}-12-31`, 'text');
-  for (const [date, n] of parseCalendar(html)) if (date <= today) byDate.set(date, n);
+async function fetchCalendar() {
+  const byDate = new Map();
+  for (let year = firstYear; year <= lastYear; year++) {
+    const html = await get(`https://github.com/users/${USER}/contributions?from=${year}-01-01&to=${year}-12-31`, 'text');
+    for (const [date, n] of parseCalendar(html)) if (date <= today) byDate.set(date, n);
+  }
+  const days = [...byDate.entries()].sort(([a], [b]) => a.localeCompare(b));
+  if (days.length < 300) throw new Error(`only ${days.length} calendar days parsed; the page format may have changed`);
+  return days;
 }
-const days = [...byDate.entries()].sort(([a], [b]) => a.localeCompare(b));
-if (days.length < 300) throw new Error(`only ${days.length} calendar days parsed; the page format may have changed`);
+
+let days;
+let problem;
+let unreadable = false;
+for (let attempt = 1; attempt <= ATTEMPTS && !days; attempt++) {
+  try {
+    const candidate = await fetchCalendar();
+    const check = process.env.ACCEPT_DROP ? { ok: true } : compareWithPrevious(saved, candidate);
+    if (check.ok) days = candidate;
+    else [problem, unreadable] = [check.reason, false];
+  } catch (error) {
+    [problem, unreadable] = [error.message, true];
+  }
+  if (!days) {
+    console.log(`Attempt ${attempt} of ${ATTEMPTS}: ${problem}`);
+    if (attempt < ATTEMPTS) await new Promise((resolve) => setTimeout(resolve, RETRY_WAIT_MS));
+  }
+}
+if (!days) {
+  // An unreadable page needs a code fix, so fail loudly; a sudden drop is kept back with a warning.
+  if (unreadable) throw new Error(`Calendar unreadable after ${ATTEMPTS} attempts, saved data kept: ${problem}`);
+  console.log(`::warning::Kept the saved progress data: ${problem}`);
+  process.exit(0);
+}
 
 const repos = (await get(`https://api.github.com/users/${USER}/repos?per_page=100&type=owner`)).filter(
   (r) => !r.fork && !SKIP_REPOS.has(r.name),
