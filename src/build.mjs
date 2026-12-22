@@ -26,6 +26,8 @@ const svgoConfig = {
           mergePaths: false,
           collapseGroups: false,
           convertPathData: false,
+          // Glints start at opacity 0 and fade in through CSS animation; keep them.
+          removeHiddenElems: false,
         },
       },
     },

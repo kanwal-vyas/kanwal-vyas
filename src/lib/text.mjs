@@ -15,6 +15,7 @@ const FONT_FILES = {
   'mono-400': fontFile('jetbrains-mono', 'jetbrains-mono-latin-400-normal.woff'),
   'mono-500': fontFile('jetbrains-mono', 'jetbrains-mono-latin-500-normal.woff'),
   'mono-700': fontFile('jetbrains-mono', 'jetbrains-mono-latin-700-normal.woff'),
+  'tradewinds-400': fontFile('trade-winds', 'trade-winds-latin-400-normal.woff'),
 };
 
 const loaded = new Map();

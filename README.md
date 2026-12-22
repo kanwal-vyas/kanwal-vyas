@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero.dark.svg">
-  <img src="assets/hero.light.svg" width="800" alt="Kanwal Vyas. Cybersecurity, data science and backend engineering. Interests: cybersecurity, forensics, data science, graph analytics, backend.">
+  <img src="assets/hero.light.svg" width="800" alt="Kanwal Vyas. Cybersecurity, data science and backend engineering. A glass-like translucent lotus artwork with floating bubbles and specimen notes, beside a terminal. whoami: Kanwal Vyas, cybersecurity at RRU, data science at IIT Madras, into graphs, evidence trails and code that shows its work. ls ./work: fraud-graphs, forensics, retrieval, crime-data, apis. cat now.txt: semester 6, two degrees, one very full calendar. Interests: cybersecurity, forensics, data science, graph analytics, backend.">
 </picture>
 
 <a href="https://github.com/kanwal-vyas"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/github.dark.svg"><img src="assets/buttons/github.light.svg" height="56" alt="GitHub"></picture></a>
@@ -12,11 +12,6 @@
 </div>
 
 <br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/whoami.dark.svg">
-  <img src="assets/whoami.light.svg" width="800" alt="A terminal. whoami: Kanwal Vyas, cybersecurity at RRU, data science at IIT Madras, into graphs, evidence trails and code that shows its work. ls ./work: fraud-graphs, forensics, retrieval, crime-data, apis. cat now.txt: semester 6, two degrees, one very full calendar.">
-</picture>
 
 Hi, I'm Kanwal 👋 I study cybersecurity at Rashtriya Raksha University and data science at IIT Madras, at the same time. Most of what I build sits where the two meet: fraud graphs, forensic evidence, crime statistics and search pipelines. I like systems that show their evidence before anyone acts on them, and I like writing about how they work.
 

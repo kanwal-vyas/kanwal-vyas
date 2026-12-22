@@ -27,7 +27,13 @@ function styles(t) {
 @keyframes blink{50%{opacity:0}}
 .glow{animation:glow 3s ease-in-out infinite alternate}
 @keyframes glow{from{opacity:.25}to{opacity:.7}}
-@media (prefers-reduced-motion:reduce){.dr1,.dr2,.dr3,.hue,.st,.st2,.dot,.gate,.blink,.glow{animation:none}.st,.st2,.dot{display:none}}
+.tw{animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.35}50%{opacity:1}}
+.glint{animation:glint 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center;opacity:0}
+@keyframes glint{0%,72%,100%{opacity:0;transform:scale(.3) rotate(0deg)}84%{opacity:1;transform:scale(1) rotate(45deg)}}
+.pulse{animation:pulse 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.dr1,.dr2,.dr3,.hue,.st,.st2,.dot,.gate,.blink,.glow,.tw,.glint,.pulse{animation:none}.st,.st2,.dot{display:none}}
 </style>`;
 }
 
@@ -67,11 +73,11 @@ export class Canvas {
   }
 
   // Soft colour orb: a radial gradient, cheaper to animate than a blur filter.
-  orb(cx, cy, rx, ry, colorIndex, drift = 'dr1', hueDelay = 0) {
+  orb(cx, cy, rx, ry, colorIndex, drift = 'dr1', hueDelay = 0, opacity = this.t.orbOpacity) {
     const t = this.t;
     const id = this.uid('o');
     const color = t.orbs[colorIndex % t.orbs.length];
-    this.def(`<radialGradient id="${id}"><stop offset="0" stop-color="${color}" stop-opacity="${t.orbOpacity}" class="hue" style="animation-delay:${hueDelay}s"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient>`);
+    this.def(`<radialGradient id="${id}"><stop offset="0" stop-color="${color}" stop-opacity="${opacity}" class="hue" style="animation-delay:${hueDelay}s"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient>`);
     return `<ellipse class="${drift}" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${id})"/>`;
   }
 

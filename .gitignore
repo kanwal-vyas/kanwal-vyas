@@ -1,3 +1,7 @@
 node_modules/
 # internal design notes and mockups, kept local
 docs/
+
+# original header artwork; compressed copies live in src/art/
+/dark-lotus.png
+/light-lotus.png

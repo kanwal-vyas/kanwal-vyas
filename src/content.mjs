@@ -17,13 +17,12 @@ export const HERO = {
     ['Graph Analytics', 'amber'],
     ['Backend', 'green'],
   ],
-  prompt: 'two degrees in parallel. projects in between.',
 };
 
 export const WHOAMI = [
   { cmd: 'whoami' },
-  { out: 'kanwal vyas: cybersecurity @ rru, data science @ iit madras' },
-  { out: 'into graphs, evidence trails, and code that shows its work' },
+  { out: 'kanwal vyas: cybersecurity @ rru, data science @ iitm' },
+  { out: 'into graphs, evidence trails, code that shows its work' },
   { cmd: 'ls ./work' },
   { dirs: [['fraud-graphs/', 'pink'], ['forensics/', 'cyan'], ['retrieval/', 'violet'], ['crime-data/', 'amber'], ['apis/', 'green']] },
   { cmd: 'cat now.txt' },

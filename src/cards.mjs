@@ -1,34 +1,72 @@
 import { Canvas } from './lib/svg.mjs';
+import { lotusPanel, PANEL } from './lotus.mjs';
 import { WIDTH as W, MARGIN as M } from './tokens.mjs';
 import { HERO, WHOAMI, STATUS, HEADINGS, PROJECTS, INTERNSHIP, TOOLKIT, FOOTER } from './content.mjs';
 
 const color = (t, name) => t[name] ?? name;
 
+// Header: a tall lotus specimen on the left; name, interests and a terminal on the right.
 function hero(t) {
   const c = new Canvas(t, 'h');
+  const pad = 24;
+  const lotusW = PANEL.w;
+  const rx = pad + lotusW + 24; // right column start
+  const rw = W - rx - pad;
+  const termY = 198;
+  const lineH = 22;
+  const termH = 46 + WHOAMI.length * lineH + 18;
+  const h = termY + termH + pad;
+  const mono = { size: 12, family: 'mono', weight: 400 };
+  // Drifting colour glows. Drawn behind the card and again over the lotus image, so the colour
+  // keeps moving across the artwork too; both copies share classes and delays, so they stay in sync.
+  const glow = (c, op) =>
+    c.orb(rx + 120, 20, 260, 100, 1, 'dr2', -2, op) +
+    c.orb(W - 40, h - 40, 200, 110, 3, 'dr3', -4, op) +
+    c.orb(150, h, 220, 120, 2, 'dr1', 0, op) +
+    c.orb(110, 70, 190, 120, 0, 'dr3', -1, op);
+  // Pastel tints barely register on the white light-mode artwork, so that copy runs stronger.
+  const overImage = t.name === 'light' ? 0.75 : t.orbOpacity;
   return c.render({
     w: W,
-    h: 340,
-    title: `${HERO.name}. ${HERO.tagline}.`,
-    orbs: (c) =>
-      c.orb(130, 300, 260, 130, 0, 'dr1', 0) +
-      c.orb(640, 40, 280, 110, 1, 'dr2', -2) +
-      c.orb(760, 300, 200, 100, 3, 'dr3', -4) +
-      c.orb(380, -10, 200, 80, 2, 'dr2', -6),
-    streaks: (c) => c.streak(66, 260, 'st') + c.streak(300, 320, 'st2'),
+    h,
+    title:
+      `${HERO.name}. ${HERO.tagline}. A glass-like translucent lotus artwork with floating bubbles and specimen notes, glints twinkling on it, beside a terminal: ` +
+      'whoami: Kanwal Vyas, cybersecurity at RRU, data science at IIT Madras; into graphs, evidence trails and code that shows its work. ' +
+      'ls ./work: fraud-graphs, forensics, retrieval, crime-data, apis. cat now.txt: semester 6, two degrees, one very full calendar.',
+    orbs: (c) => glow(c),
+    streaks: (c) => c.streak(36, 240, 'st') + c.streak(h - 30, 300, 'st2'),
     body: (c) => {
-      const grad = c.gradient([t.cyan, t.violet, t.pink]);
-      const rows = c.pillRow(M, 196, HERO.interests.map(([l, k]) => [l, color(t, k)]), { size: 14, h: 32 });
+      const pills = c.pillRow(rx, 124, HERO.interests.map(([l, k]) => [l, color(t, k)]), { maxX: W - pad, size: 13, h: 28, gap: 7, rowGap: 7 });
+      let term =
+        c.glassRect(rx, termY, rw, termH, 12) +
+        [t.red, t.amber, t.green].map((col, i) => `<circle cx="${rx + 18 + i * 16}" cy="${termY + 18}" r="5" fill="${col}" opacity=".9"/>`).join('') +
+        c.text('peregr1ne: ~', { x: rx + rw / 2, y: termY + 22, size: 11, family: 'mono', weight: 500, fill: t.t3, anchor: 'middle' }) +
+        `<line x1="${rx}" y1="${termY + 34}" x2="${rx + rw}" y2="${termY + 34}" stroke="${t.edge}" stroke-opacity="${t.edgeOpacity}"/>`;
+      WHOAMI.forEach((ln, i) => {
+        const y = termY + 56 + i * lineH;
+        const x0 = rx + 16;
+        if (ln.cmd) {
+          term += c.text('$', { ...mono, x: x0, y, weight: 500, fill: t.green }) + c.text(ln.cmd, { ...mono, x: x0 + 16, y, weight: 500, fill: t.t1 });
+        } else if (ln.dirs) {
+          let x = x0;
+          for (const [d, k] of ln.dirs) {
+            const r = c.run(d, { ...mono, x, y, fill: color(t, k) });
+            term += r.svg;
+            x += r.width + 12;
+          }
+        } else {
+          term += c.text(ln.out, { ...mono, x: x0, y, fill: t.t2 });
+        }
+      });
+      const last = WHOAMI[WHOAMI.length - 1].out;
+      const lastY = termY + 56 + (WHOAMI.length - 1) * lineH;
+      term += `<rect class="blink" x="${rx + 16 + c.measure(last, mono) + 6}" y="${lastY - 11}" width="7" height="14" fill="${t.cyan}"/>`;
       return (
-        c.orb(M + 50, 114, 90, 90, 1, 'glow', -1) +
-        `<rect x="${M}" y="64" width="100" height="100" rx="28" fill="${t.glass}" fill-opacity="${t.glassOpacity}" stroke="${grad}" stroke-width="2.5"/>` +
-        c.text('KV', { x: M + 50, y: 129, size: 42, weight: 700, fill: grad, anchor: 'middle', tracking: -1 }) +
-        c.text(HERO.name, { x: 172, y: 114, size: 50, weight: 700, fill: t.t1, tracking: -1.5 }) +
-        c.text(HERO.tagline, { x: 174, y: 150, size: 17, weight: 500, fill: t.t2 }) +
-        rows.svg +
-        c.text('~/kanwal $', { x: M, y: 290, size: 14, family: 'mono', weight: 500, fill: t.green }) +
-        c.text(HERO.prompt, { x: M + 96, y: 290, size: 14, family: 'mono', weight: 400, fill: t.t2 }) +
-        `<rect class="blink" x="${M + 96 + c.measure(HERO.prompt, { size: 14, family: 'mono', weight: 400 }) + 6}" y="278" width="8" height="15" fill="${t.cyan}"/>`
+        lotusPanel(c, t, { x: pad, y: pad, w: lotusW, h: h - 2 * pad, glow: glow(c, overImage) }) +
+        c.text(HERO.name, { x: rx - 1, y: 78, size: 44, family: 'tradewinds', weight: 400, fill: t.t1 }) +
+        c.text(HERO.tagline, { x: rx, y: 106, size: 14.5, weight: 500, fill: t.t2 }) +
+        pills.svg +
+        term
       );
     },
   });
@@ -49,47 +87,6 @@ function button(t, label, hue) {
       `<rect x="4" y="4" width="${w - 8}" height="48" rx="24" fill="${t.card}" stroke="${col}" stroke-opacity=".65" stroke-width="1.5"/>` +
       `<circle cx="30" cy="28" r="9" fill="none" stroke="${col}" stroke-width="1.5" opacity=".55"/><circle cx="30" cy="28" r="4" fill="${col}"/>` +
       c.text(label, { x: 48, y: 34, size, weight: 600, fill: t.t1 }),
-  });
-}
-
-function whoami(t) {
-  const c = new Canvas(t, 'w');
-  const lineH = 25;
-  const top = 84;
-  const h = top + WHOAMI.length * lineH + 30;
-  return c.render({
-    w: W,
-    h,
-    title:
-      'Terminal. whoami: Kanwal Vyas, cybersecurity at RRU, data science at IIT Madras; into graphs, evidence trails, and code that shows its work. ' +
-      'ls ./work: fraud-graphs, forensics, retrieval, crime-data, apis. cat now.txt: semester 6, two degrees, one very full calendar.',
-    orbs: (c) => c.orb(720, 40, 240, 100, 1, 'dr2', -1) + c.orb(80, h, 240, 110, 3, 'dr1', -5),
-    body: (c) => {
-      let out =
-        c.glassRect(M - 24, 24, W - 2 * (M - 24), h - 48, 14) +
-        [t.red, t.amber, t.green].map((col, i) => `<circle cx="${M + i * 20}" cy="50" r="6" fill="${col}" opacity=".9"/>`).join('') +
-        c.text('kanwal@rru: ~', { x: W / 2, y: 54, size: 12, family: 'mono', weight: 500, fill: t.t3, anchor: 'middle' }) +
-        `<line x1="${M - 24}" y1="70" x2="${W - M + 24}" y2="70" stroke="${t.edge}" stroke-opacity="${t.edgeOpacity}"/>`;
-      WHOAMI.forEach((ln, i) => {
-        const y = top + 8 + i * lineH;
-        const o = { size: 14.5, family: 'mono', weight: 400 };
-        if (ln.cmd) {
-          out += c.text('$', { ...o, x: M, y, weight: 500, fill: t.green }) + c.text(ln.cmd, { ...o, x: M + 20, y, weight: 500, fill: t.t1 });
-        } else if (ln.dirs) {
-          let x = M;
-          for (const [d, k] of ln.dirs) {
-            const r = c.run(d, { ...o, x, y, fill: color(t, k) });
-            out += r.svg;
-            x += r.width + 18;
-          }
-        } else {
-          out += c.text(ln.out, { ...o, x: M, y, fill: t.t2 });
-        }
-      });
-      const lastY = top + 8 + (WHOAMI.length - 1) * lineH;
-      const endX = M + c.measure(WHOAMI[WHOAMI.length - 1].out, { size: 14.5, family: 'mono', weight: 400 }) + 7;
-      return out + `<rect class="blink" x="${endX}" y="${lastY - 12}" width="8" height="16" fill="${t.cyan}"/>`;
-    },
   });
 }
 
@@ -258,7 +255,6 @@ function footer(t) {
 export function allCards(t) {
   return {
     hero: hero(t),
-    whoami: whoami(t),
     status: status(t),
     'buttons/github': button(t, 'GitHub', 'violet'),
     'buttons/linkedin': button(t, 'LinkedIn', 'blue'),

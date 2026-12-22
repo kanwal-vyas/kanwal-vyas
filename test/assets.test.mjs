@@ -9,7 +9,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const assetsDir = join(root, 'assets');
 
 const PER_FILE_BUDGET = 40 * 1024;
-const PER_THEME_BUDGET = 450 * 1024;
+// The header carries the rendered lotus plate and the terminal, so it gets a larger allowance.
+const HERO_BUDGET = 150 * 1024;
+const PER_THEME_BUDGET = 500 * 1024;
 
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -58,11 +60,21 @@ test('animated SVGs switch motion off for reduced-motion viewers', () => {
   }
 });
 
+test('embedded raster images are inline webp or png only', () => {
+  for (const file of svgs) {
+    const svg = readFileSync(file, 'utf8');
+    for (const m of svg.matchAll(/<image\b[^>]*\bhref="([^"]{0,40})/g)) {
+      assert.match(m[1], /^data:image\/(webp|png);base64,/, `${file} embeds ${m[1]}`);
+    }
+  }
+});
+
 test('assets stay within size budgets', () => {
   const totals = { dark: 0, light: 0 };
   for (const file of svgs) {
     const size = statSync(file).size;
-    assert.ok(size <= PER_FILE_BUDGET, `${file} is ${size} bytes`);
+    const budget = /[\\/]hero\.(dark|light)\.svg$/.test(file) ? HERO_BUDGET : PER_FILE_BUDGET;
+    assert.ok(size <= budget, `${file} is ${size} bytes`);
     totals[file.endsWith('.dark.svg') ? 'dark' : 'light'] += size;
   }
   for (const [theme, total] of Object.entries(totals)) {
