@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero.dark.svg">
-  <img src="assets/hero.light.svg" width="800" alt="Kanwal Vyas. Cybersecurity, data science and backend engineering. A glass-like translucent lotus artwork with floating bubbles and specimen notes, beside a terminal. whoami: Kanwal Vyas, cybersecurity at RRU, data science at IIT Madras, into graphs, evidence trails and code that shows its work. ls ./work: fraud-graphs, forensics, retrieval, crime-data, apis. cat now.txt: semester 6, two degrees, one very full calendar. Interests: cybersecurity, forensics, data science, graph analytics, backend.">
+  <img src="assets/hero.light.svg" width="100%" alt="Kanwal Vyas. Cybersecurity, data science and backend engineering. A glass-like translucent lotus artwork with floating bubbles and specimen notes, beside a terminal. whoami: Kanwal Vyas, cybersecurity at RRU, data science at IIT Madras, into graphs, evidence trails and code that shows its work. ls ./work: fraud-graphs, forensics, retrieval, crime-data, apis. cat now.txt: semester 6, two degrees, one very full calendar. Interests: cybersecurity, forensics, data science, graph analytics, backend.">
 </picture>
 
 <a href="https://github.com/kanwal-vyas"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/buttons/github.dark.svg"><img src="assets/buttons/github.light.svg" height="56" alt="GitHub"></picture></a>
@@ -120,7 +120,7 @@ Hi, I'm Kanwal 👋 I study cybersecurity at Rashtriya Raksha University and dat
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/headings/work.dark.svg">
-  <img src="assets/headings/work.light.svg" width="800" alt="Where I've worked, and where I study">
+  <img src="assets/headings/work.light.svg" width="800" alt="Where I've worked">
 </picture>
 
 <picture>
@@ -138,7 +138,7 @@ Internship work on FeedbackHub, a feedback app with student and admin roles: JWT
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/headings/toolkit.dark.svg">
-  <img src="assets/headings/toolkit.light.svg" width="800" alt="My toolkit, grouped by what it's for">
+  <img src="assets/headings/toolkit.light.svg" width="800" alt="My toolkit">
 </picture>
 
 <picture>
@@ -150,7 +150,7 @@ Internship work on FeedbackHub, a feedback app with student and admin roles: JWT
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/headings/progress.dark.svg">
-  <img src="assets/headings/progress.light.svg" width="800" alt="Progress, plotted: live from my public GitHub">
+  <img src="assets/headings/progress.light.svg" width="800" alt="Progress, plotted">
 </picture>
 
 <picture>
@@ -174,7 +174,7 @@ Internship work on FeedbackHub, a feedback app with student and admin roles: JWT
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/footer.dark.svg">
-  <img src="assets/footer.light.svg" width="800" alt="Let's build something. Say hi on LinkedIn or DEV.to.">
+  <img src="assets/footer.light.svg" width="100%" alt="Let's build something. Say hi on LinkedIn or DEV.to.">
 </picture>
 
 <sub>Every card here is an SVG generated from one script in this repo. No trackers, no third-party image hosts.</sub>

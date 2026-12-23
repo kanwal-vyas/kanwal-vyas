@@ -1,7 +1,7 @@
 import { Canvas } from './lib/svg.mjs';
 import { lotusPanel, PANEL } from './lotus.mjs';
 import { progressCards } from './progress.mjs';
-import { WIDTH as W, MARGIN as M } from './tokens.mjs';
+import { WIDTH as W, WIDE, MARGIN as M } from './tokens.mjs';
 import { HERO, WHOAMI, STATUS, HEADINGS, PROJECTS, INTERNSHIP, TOOLKIT, FOOTER } from './content.mjs';
 
 const color = (t, name) => t[name] ?? name;
@@ -12,23 +12,25 @@ function hero(t) {
   const pad = 24;
   const lotusW = PANEL.w;
   const rx = pad + lotusW + 24; // right column start
-  const rw = W - rx - pad;
-  const termY = 198;
-  const lineH = 22;
+  const HW = WIDE;
+  const rw = HW - rx - pad;
+  // The lotus panel has a fixed size, so it sets the height; the terminal sits on the bottom edge.
+  const h = PANEL.h + 2 * pad;
+  const lineH = 24;
   const termH = 46 + WHOAMI.length * lineH + 18;
-  const h = termY + termH + pad;
-  const mono = { size: 12, family: 'mono', weight: 400 };
+  const termY = h - pad - termH;
+  const mono = { size: 13, family: 'mono', weight: 400 };
   // Drifting colour glows. Drawn behind the card and again over the lotus image, so the colour
   // keeps moving across the artwork too; both copies share classes and delays, so they stay in sync.
   const glow = (c, op) =>
     c.orb(rx + 120, 20, 260, 100, 1, 'dr2', -2, op) +
-    c.orb(W - 40, h - 40, 200, 110, 3, 'dr3', -4, op) +
+    c.orb(HW - 40, h - 40, 220, 110, 3, 'dr3', -4, op) +
     c.orb(150, h, 220, 120, 2, 'dr1', 0, op) +
     c.orb(110, 70, 190, 120, 0, 'dr3', -1, op);
   // Pastel tints barely register on the white light-mode artwork, so that copy runs stronger.
   const overImage = t.name === 'light' ? 0.75 : t.orbOpacity;
   return c.render({
-    w: W,
+    w: HW,
     h,
     title:
       `${HERO.name}. ${HERO.tagline}. A glass-like translucent lotus artwork with floating bubbles and specimen notes, glints twinkling on it, beside a terminal: ` +
@@ -37,11 +39,11 @@ function hero(t) {
     orbs: (c) => glow(c),
     streaks: (c) => c.streak(36, 240, 'st') + c.streak(h - 30, 300, 'st2'),
     body: (c) => {
-      const pills = c.pillRow(rx, 124, HERO.interests.map(([l, k]) => [l, color(t, k)]), { maxX: W - pad, size: 13, h: 28, gap: 7, rowGap: 7 });
+      const pills = c.pillRow(rx, 128, HERO.interests.map(([l, k]) => [l, color(t, k)]), { maxX: HW - pad, size: 14, h: 30, gap: 8, rowGap: 8 });
       let term =
         c.glassRect(rx, termY, rw, termH, 12) +
         [t.red, t.amber, t.green].map((col, i) => `<circle cx="${rx + 18 + i * 16}" cy="${termY + 18}" r="5" fill="${col}" opacity=".9"/>`).join('') +
-        c.text('peregr1ne: ~', { x: rx + rw / 2, y: termY + 22, size: 11, family: 'mono', weight: 500, fill: t.t3, anchor: 'middle' }) +
+        c.text('peregr1ne: ~', { x: rx + rw / 2, y: termY + 22, size: 12, family: 'mono', weight: 500, fill: t.t3, anchor: 'middle' }) +
         `<line x1="${rx}" y1="${termY + 34}" x2="${rx + rw}" y2="${termY + 34}" stroke="${t.edge}" stroke-opacity="${t.edgeOpacity}"/>`;
       WHOAMI.forEach((ln, i) => {
         const y = termY + 56 + i * lineH;
@@ -61,11 +63,11 @@ function hero(t) {
       });
       const last = WHOAMI[WHOAMI.length - 1].out;
       const lastY = termY + 56 + (WHOAMI.length - 1) * lineH;
-      term += `<rect class="blink" x="${rx + 16 + c.measure(last, mono) + 6}" y="${lastY - 11}" width="7" height="14" fill="${t.cyan}"/>`;
+      term += `<rect class="blink" x="${rx + 16 + c.measure(last, mono) + 6}" y="${lastY - 12}" width="8" height="15" fill="${t.cyan}"/>`;
       return (
         lotusPanel(c, t, { x: pad, y: pad, w: lotusW, h: h - 2 * pad, glow: glow(c, overImage) }) +
-        c.text(HERO.name, { x: rx - 1, y: 78, size: 44, family: 'tradewinds', weight: 400, fill: t.t1 }) +
-        c.text(HERO.tagline, { x: rx, y: 106, size: 14.5, weight: 500, fill: t.t2 }) +
+        c.text(HERO.name, { x: rx - 1, y: 80, size: 50, family: 'tradewinds', weight: 400, fill: t.t1 }) +
+        c.text(HERO.tagline, { x: rx, y: 112, size: 16, weight: 500, fill: t.t2 }) +
         pills.svg +
         term
       );
@@ -134,7 +136,7 @@ function status(base) {
 function heading(t, key) {
   const c = new Canvas(t, `hd${key}`);
   const keys = Object.keys(HEADINGS);
-  const { text, note } = HEADINGS[key];
+  const { text } = HEADINGS[key];
   const num = String(keys.indexOf(key) + 1).padStart(2, '0');
   const h = 64;
   const band = c.gradient([t.cyan, t.violet, t.pink], { y2: 0 });
@@ -150,8 +152,7 @@ function heading(t, key) {
         `<rect x="1" y="1" width="${W - 2}" height="${h - 2}" rx="14" fill="${band}" fill-opacity="${t.name === 'dark' ? 0.1 : 0.08}" stroke="${band}" stroke-opacity=".55" stroke-width="1.5"/>` +
         `<path d="M15 1H${numW}V${h - 1}H15A14 14 0 0 1 1 ${h - 15}V15A14 14 0 0 1 15 1Z" fill="${c.gradient([t.cyan, t.violet])}"/>` +
         c.text(num, { x: numW / 2 + 1, y: h / 2 + 7, size: 20, family: 'mono', weight: 700, fill: t.card, anchor: 'middle' }) +
-        c.text(text, { x: numW + 22, y: h / 2 + 8, size: 22, weight: 700, fill: t.t1, tracking: -0.4 }) +
-        c.text(`// ${note}`, { x: W - 24, y: h / 2 + 5, size: 12.5, family: 'mono', weight: 400, fill: t.t3, anchor: 'end' })
+        c.text(text, { x: numW + 22, y: h / 2 + 8, size: 22, weight: 700, fill: t.t1, tracking: -0.4 })
       );
     },
   });
@@ -238,16 +239,16 @@ function toolkit(t) {
 function footer(t) {
   const c = new Canvas(t, 'ft');
   return c.render({
-    w: W,
+    w: WIDE,
     h: 180,
     title: `${FOOTER.title} ${FOOTER.line}.`,
-    orbs: (c) => c.orb(400, 180, 360, 110, 1, 'dr1', 0) + c.orb(120, 0, 220, 90, 3, 'dr2', -3) + c.orb(700, 10, 220, 90, 2, 'dr3', -5),
+    orbs: (c) => c.orb(WIDE / 2, 180, 440, 110, 1, 'dr1', 0) + c.orb(150, 0, 260, 90, 3, 'dr2', -3) + c.orb(WIDE - 120, 10, 260, 90, 2, 'dr3', -5),
     streaks: (c) => c.streak(40, 240, 'st') + c.streak(150, 300, 'st2'),
     body: (c) => {
       const grad = c.gradient([t.cyan, t.violet, t.pink], { y2: 0 });
       return (
-        c.text(FOOTER.title, { x: W / 2, y: 96, size: 34, weight: 700, fill: grad, anchor: 'middle', tracking: -0.8 }) +
-        c.text(FOOTER.line, { x: W / 2, y: 128, size: 14, family: 'mono', weight: 400, fill: t.t2, anchor: 'middle' })
+        c.text(FOOTER.title, { x: WIDE / 2, y: 96, size: 34, weight: 700, fill: grad, anchor: 'middle', tracking: -0.8 }) +
+        c.text(FOOTER.line, { x: WIDE / 2, y: 128, size: 14, family: 'mono', weight: 400, fill: t.t2, anchor: 'middle' })
       );
     },
   });

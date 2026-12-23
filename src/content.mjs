@@ -39,10 +39,10 @@ export const STATUS = [
 ];
 
 export const HEADINGS = {
-  built: { text: "things i've built", note: 'six projects, every claim checked against the repo' },
-  work: { text: "where i've worked", note: 'and where i study' },
-  toolkit: { text: 'my toolkit', note: 'grouped by what it is for' },
-  progress: { text: 'progress, plotted', note: 'live from github' },
+  built: { text: "things i've built" },
+  work: { text: "where i've worked" },
+  toolkit: { text: 'my toolkit' },
+  progress: { text: 'progress, plotted' },
 };
 
 export const PROJECTS = [

@@ -43,5 +43,8 @@ export const THEMES = {
 };
 
 export const WIDTH = 800;
+// The header and footer fill GitHub's README column, which runs from about 840px to 1010px wide
+// depending on the page, so they are drawn at the top of that range and shown at 100% width.
+export const WIDE = 1000;
 export const MARGIN = 48;
 export const RADIUS = 18;

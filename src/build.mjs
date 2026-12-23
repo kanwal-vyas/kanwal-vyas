@@ -21,6 +21,9 @@ const svgoConfig = {
           inlineStyles: false,
           minifyStyles: false,
           removeTitle: false,
+          // Keep the viewBox: without it some browsers clip instead of scaling an image shown at a
+          // different size, and every card here is resized to fit the README column.
+          removeViewBox: false,
           removeUnknownsAndDefaults: false,
           convertShapeToPath: false,
           mergePaths: false,
