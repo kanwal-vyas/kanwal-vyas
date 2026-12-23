@@ -30,12 +30,12 @@ export const WHOAMI = [
 ];
 
 export const STATUS = [
-  { eyebrow: 'NOW', title: 'Semester 6', lines: ['BTech CSE · Cybersecurity', 'Rashtriya Raksha University'] },
-  { eyebrow: 'ALSO', title: 'IIT Madras', lines: ['BS Data Science', 'foundation year done'] },
-  { eyebrow: 'LATELY', title: 'Hacker House Goa', lines: ['TigerGraph challenge', 'shortlisted · 2026'] },
-  { eyebrow: 'HOUSE ROLES', title: 'Sundarbans House', lines: ['GHC member', 'outreach core team', 'IITM BS · Aug 2026 – now'] },
-  { eyebrow: 'INTERNSHIP', title: 'Asite', lines: ['Intern', 'Ahmedabad · Jul – Aug 2026'] },
-  { eyebrow: 'OFF-SCREEN', title: 'Qalavant', lines: ['Head of Finance', 'drama & films club, RRU', 'Jul 2025 – Jul 2026'] },
+  { eyebrow: 'NOW', title: 'Semester 6', line: 'BTech CSE · Cybersecurity', color: 'cyan' },
+  { eyebrow: 'ALSO', title: 'IIT Madras', line: 'BS Data Science', color: 'violet' },
+  { eyebrow: 'LATELY', title: 'Hacker House Goa', line: 'TigerGraph challenge', color: 'amber' },
+  { eyebrow: 'HOUSE ROLES', title: 'Sundarbans House', line: 'GHC member', color: 'green' },
+  { eyebrow: 'INTERNSHIP', title: 'Asite', line: 'Intern', color: 'blue' },
+  { eyebrow: 'OFF-SCREEN', title: 'Qalavant', line: 'Head of Finance', color: 'pink' },
 ];
 
 export const HEADINGS = {

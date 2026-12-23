@@ -95,8 +95,8 @@ function button(t, label, hue) {
 
 // The status grid gets its own warm palette so it reads as a separate block from the cool project cards.
 const WARM = {
-  dark: { card: '#100C0B', orbs: ['#F97316', '#E11D48', '#F59E0B', '#DB2777'], accent: '#FB923C', glow: 0.22 },
-  light: { card: '#FCF8F4', orbs: ['#FDBA74', '#FDA4AF', '#FCD34D', '#F9A8D4'], accent: '#C2410C', glow: 0.5 },
+  dark: { card: '#100C0B', orbs: ['#F97316', '#E11D48', '#F59E0B', '#DB2777'] },
+  light: { card: '#FCF8F4', orbs: ['#FDBA74', '#FDA4AF', '#FCD34D', '#F9A8D4'] },
 };
 
 // A thin line in the status grid's warm colours, fading out at both ends. It marks where the
@@ -131,40 +131,30 @@ function status(base) {
   const t = { ...base, ...WARM[base.name] };
   const c = new Canvas(t, 's');
   const cols = 3;
-  const padX = 28;
-  const padY = 10;
-  const cw = (W - 2 * padX) / cols;
-  const inset = 20; // text indent from a column's hairline
-  const lineH = 17;
-  const rowsOf = [];
-  for (let i = 0; i < STATUS.length; i += cols) rowsOf.push(STATUS.slice(i, i + cols));
-  // Each row is as tall as its longest entry, so short rows stay compact.
-  const rowH = rowsOf.map((row) => 72 + Math.max(...row.map((s) => s.lines.length)) * lineH);
-  const h = padY * 2 + rowH.reduce((a, b) => a + b, 0);
-  const hair = (x1, y1, x2, y2) =>
-    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${t.edge}" stroke-opacity="${t.name === 'dark' ? 0.1 : 0.12}"/>`;
-  let y = padY;
-  let body = '';
-  rowsOf.forEach((row, r) => {
-    if (r > 0) body += hair(padX, y, W - padX, y);
-    row.forEach((s, i) => {
-      const colX = padX + i * cw;
-      if (i > 0) body += hair(colX, y + 18, colX, y + rowH[r] - 18);
-      const x = i === 0 ? colX : colX + inset;
-      body +=
-        c.text(s.eyebrow, { x, y: y + 26, size: 10, weight: 600, fill: t.accent, tracking: 1.6 }) +
-        c.text(s.title, { x, y: y + 48, size: 15.5, weight: 600, fill: t.t1 }) +
-        s.lines.map((ln, j) => c.text(ln, { x, y: y + 67 + j * lineH, size: 12, weight: 500, fill: t.t2 })).join('');
-    });
-    y += rowH[r];
-  });
+  const gap = 8;
+  const pad = 12;
+  const cw = (W - 2 * pad - gap * (cols - 1)) / cols;
+  const ch = 60;
+  const rows = Math.ceil(STATUS.length / cols);
+  const h = pad * 2 + rows * ch + (rows - 1) * gap;
   return c.render({
     w: W,
     h,
-    title: STATUS.map((s) => `${s.eyebrow.toLowerCase()}: ${s.title}, ${s.lines.join(', ')}`).join('. ') + '.',
-    // One slow, faint glow keeps the block warm without competing with the text.
-    orbs: (c) => c.orb(W - 120, 0, 300, 110, 0, 'dr1', -3, t.glow),
-    body,
+    title: STATUS.map((s) => `${s.eyebrow.toLowerCase()}: ${s.title}, ${s.line}`).join('. ') + '.',
+    orbs: (c) => c.orb(80, h, 240, 90, 0, 'dr1', -3) + c.orb(740, 0, 240, 80, 1, 'dr3', -7) + c.orb(420, h / 2, 200, 70, 2, 'dr2', -5),
+    body: (c) =>
+      STATUS.map((s, i) => {
+        const x = pad + (i % cols) * (cw + gap);
+        const y = pad + Math.floor(i / cols) * (ch + gap);
+        const col = color(t, s.color);
+        return (
+          c.glassRect(x, y, cw, ch, 10) +
+          `<rect x="${x + 12}" y="${y + 11}" width="18" height="3" rx="1.5" fill="${col}"/>` +
+          c.text(s.eyebrow, { x: x + 36, y: y + 16, size: 9.5, weight: 600, fill: t.t3, tracking: 1.5 }) +
+          c.text(s.title, { x: x + 12, y: y + 35, size: 14.5, weight: 700, fill: t.t1 }) +
+          c.text(s.line, { x: x + 12, y: y + 51, size: 12, weight: 600, fill: col })
+        );
+      }).join(''),
   });
 }
 
