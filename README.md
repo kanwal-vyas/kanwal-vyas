@@ -158,17 +158,17 @@ Internship work on FeedbackHub, a feedback app with student and admin roles: JWT
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/progress/calendar.dark.svg">
-  <img src="assets/progress/calendar.light.svg" width="800" alt="Contribution calendar for the last 12 months: 626 contributions across 72 days, longest streak 18 days (3 Oct to 20 Oct), busiest day 46 on 22 Aug, 11 new public repos.">
+  <img src="assets/progress/calendar.light.svg" width="800" alt="Contribution calendar for the last 12 months: 627 contributions across 72 days, longest streak 18 days (3 Oct to 20 Oct), busiest day 46 on 22 Aug, 11 new public repos.">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/progress/climb.dark.svg">
-  <img src="assets/progress/climb.light.svg" width="800" alt="Running total of public contributions over the last 12 months: 45 in the first six months, 626 by 23 Dec. The July and August 2026 internship at Asite is shaded. Dots mark 11 new public repos, including Academic Resource Hub, Hacker House Goa, AEGIS and NIRIKSHA, and VoxPlan.">
+  <img src="assets/progress/climb.light.svg" width="800" alt="Running total of public contributions over the last 12 months: 45 in the first six months, 627 by 23 Dec. The July and August 2026 internship at Asite is shaded. Dots mark 11 new public repos, including Academic Resource Hub, Hacker House Goa, AEGIS and NIRIKSHA, and VoxPlan.">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/progress/mix.dark.svg">
-  <img src="assets/progress/mix.light.svg" width="800" alt="Share of code in my public repos by bytes: JavaScript 56.5%, Python 26.3%, Jupyter Notebook 6.2%, CSS 5.4%, TypeScript 4.7%, Other 1%. Contributions by weekday over the last 12 months: Mon 47, Tue 92, Wed 89, Thu 134, Fri 112, Sat 109, Sun 43.">
+  <img src="assets/progress/mix.light.svg" width="800" alt="Share of code in my public repos by bytes: JavaScript 56.5%, Python 26.3%, Jupyter Notebook 6.2%, CSS 5.4%, TypeScript 4.7%, Other 1%. Contributions by weekday over the last 12 months: Mon 47, Tue 92, Wed 90, Thu 134, Fri 112, Sat 109, Sun 43.">
 </picture>
 
 <picture>
