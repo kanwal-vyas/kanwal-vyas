@@ -11,7 +11,10 @@
 
 </div>
 
-<br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/divider.dark.svg">
+  <img src="assets/divider.light.svg" width="100%" alt="">
+</picture>
 
 Hi, I'm Kanwal 👋 I study cybersecurity at Rashtriya Raksha University and data science at IIT Madras, at the same time. Most of what I build sits where the two meet: fraud graphs, forensic evidence, crime statistics and search pipelines. I like systems that show their evidence before anyone acts on them, and I like writing about how they work.
 
@@ -168,7 +171,10 @@ Internship work on FeedbackHub, a feedback app with student and admin roles: JWT
   <img src="assets/progress/mix.light.svg" width="800" alt="Share of code in my public repos by bytes: JavaScript 56.5%, Python 26.3%, Jupyter Notebook 6.2%, CSS 5.4%, TypeScript 4.7%, Other 1%. Contributions by weekday over the last 12 months: Mon 47, Tue 92, Wed 89, Thu 134, Fri 112, Sat 109, Sun 43.">
 </picture>
 
-<br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/divider.dark.svg">
+  <img src="assets/divider.light.svg" width="100%" alt="">
+</picture>
 
 <div align="center">
 

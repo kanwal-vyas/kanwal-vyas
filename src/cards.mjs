@@ -99,6 +99,34 @@ const WARM = {
   light: { card: '#FCF8F4', orbs: ['#FDBA74', '#FDA4AF', '#FCD34D', '#F9A8D4'] },
 };
 
+// A thin line in the status grid's warm colours, fading out at both ends. It marks where the
+// header ends and the footer begins, so it stays static and quiet.
+const DIVIDER = {
+  dark: ['#F59E0B', '#F97316', '#E11D48', '#DB2777'],
+  light: ['#D97706', '#EA580C', '#E11D48', '#DB2777'],
+};
+
+function divider(t) {
+  const c = new Canvas(t, 'dv');
+  const h = 24;
+  const cols = DIVIDER[t.name];
+  const id = c.uid('dg');
+  const stops =
+    `<stop offset="0" stop-color="${cols[0]}" stop-opacity="0"/>` +
+    cols.map((col, i) => `<stop offset="${0.12 + (i * 0.76) / (cols.length - 1)}" stop-color="${col}"/>`).join('') +
+    `<stop offset="1" stop-color="${cols[cols.length - 1]}" stop-opacity="0"/>`;
+  c.def(`<linearGradient id="${id}">${stops}</linearGradient>`);
+  return c.render({
+    w: WIDE,
+    h,
+    frame: false,
+    title: 'divider',
+    body: () =>
+      `<rect x="0" y="${h / 2 - 4}" width="${WIDE}" height="8" rx="4" fill="url(#${id})" opacity="${t.name === 'dark' ? 0.14 : 0.1}"/>` +
+      `<rect x="0" y="${h / 2 - 0.75}" width="${WIDE}" height="1.5" rx=".75" fill="url(#${id})" opacity=".9"/>`,
+  });
+}
+
 function status(base) {
   const t = { ...base, ...WARM[base.name] };
   const c = new Canvas(t, 's');
@@ -267,5 +295,6 @@ export function allCards(t) {
     toolkit: toolkit(t),
     ...progressCards(t),
     footer: footer(t),
+    divider: divider(t),
   };
 }

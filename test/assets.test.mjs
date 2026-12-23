@@ -102,7 +102,9 @@ test('every README image is local, exists and has alt text', () => {
     assert.ok(src, `${tag} has no src`);
     assert.ok(!/^https?:/.test(src), `${src} is a remote image`);
     assert.ok(existsSync(join(root, src)), `${src} does not exist`);
-    assert.ok(alt && alt.trim().length > 0, `${src} has no alt text`);
+    // Dividers are decoration: an empty alt keeps screen readers from announcing them.
+    if (/^assets\/divider\./.test(src)) assert.equal(alt, '', `${src} should have an empty alt`);
+    else assert.ok(alt && alt.trim().length > 0, `${src} has no alt text`);
   }
   for (const m of readme.matchAll(/srcset="([^"]+)"/g)) {
     assert.ok(existsSync(join(root, m[1])), `${m[1]} does not exist`);
@@ -135,4 +137,13 @@ test('README alt text for each live chart matches the chart', () => {
     assert.ok(alt, `README has no image for ${name}`);
     assert.equal(decode(alt), title, `README alt for ${name} is out of date`);
   }
+});
+
+test('a warm divider separates the header and the footer from the body', () => {
+  const divider = /<img src="assets\/divider\.light\.svg" width="100%" alt="">/g;
+  assert.equal([...readme.matchAll(divider)].length, 2, 'expected two dividers');
+  const at = (needle) => readme.indexOf(needle);
+  const [first, second] = [...readme.matchAll(divider)].map((m) => m.index);
+  assert.ok(at('assets/buttons/devto') < first && first < at("Hi, I'm Kanwal"), 'first divider should sit between the header and the intro');
+  assert.ok(at('assets/progress/mix') < second && second < at('assets/footer'), 'second divider should sit between the last card and the footer');
 });
