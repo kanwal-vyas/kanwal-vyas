@@ -163,7 +163,7 @@ Internship work on FeedbackHub, a feedback app with student and admin roles: JWT
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/progress/climb.dark.svg">
-  <img src="assets/progress/climb.light.svg" width="800" alt="Running total of public contributions over the last 12 months: 45 in the first six months, 629 by 25 Dec. The July and August 2026 internship at Asite is shaded. Dots mark 11 new public repos, including Academic Resource Hub, Hacker House Goa, AEGIS and NIRIKSHA, and VoxPlan.">
+  <img src="assets/progress/climb.light.svg" width="800" alt="Running total of public contributions over the last 12 months: 45 in the first six months, 629 by 26 Dec. The July and August 2026 internship at Asite is shaded. Dots mark 11 new public repos, including Academic Resource Hub, Hacker House Goa, AEGIS and NIRIKSHA, and VoxPlan.">
 </picture>
 
 <picture>
